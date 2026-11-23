@@ -19,8 +19,60 @@ function replaceOnce(text, pattern, replacement, what) {
   return text.replace(pattern, replacement);
 }
 
-function readCore(repo, ...path) {
+export function readCore(repo, ...path) {
   return readFileSync(join(repo, ...path), "utf8").replace(/\r\n/g, "\n").replace(MACHINE_BLOCK, "\n");
+}
+
+/**
+ * `GEMINI.md` (Antigravity) sale de `core/CORE.md` con lo único que Antigravity
+ * dice distinto: el título, el fallback de documentación de § 3, la jerarquía de
+ * § 6, el nombre de § 7, la línea del Inspector y la nota de subagentes de § 8
+ * (ADR-044). Todo lo demás es el mismo texto. Si se reescribe alguno de esos
+ * puntos en `CORE.md`, el armado falla a propósito: ajustar acá.
+ * Los reemplazos son funciones para que un "$" del texto no se interprete.
+ */
+export function buildGeminiMd(coreText) {
+  let md = replaceOnce(coreText, /^# Core Rules — Global\n/, () => "# Antigravity Rules — Global\n", "el título de CORE.md");
+  md = replaceOnce(
+    md,
+    /^2\. \*\*Consulta la documentación vigente\*\* con Context7 MCP.*$/m,
+    () =>
+      "2. **Consulta la documentación vigente** antes de generar el código: Context7 MCP (`resolve-library-id` → `query-docs`) si está configurado; si no, usa búsqueda web o el subagente `browser`.",
+    "el punto 2 de § 3"
+  );
+  md = replaceOnce(
+    md,
+    /^Manda este archivo\. Después, las rules de convenciones.*$/m,
+    () =>
+      "Manda este archivo `GEMINI.md`. Después, `.agents/rules/`; después, los workflows y el resto de las skills. Si un workflow y una rule dicen distinto, manda la rule.",
+    "la jerarquía de § 6"
+  );
+  md = replaceOnce(md, /^## 7\. Comandos Disponibles$/m, () => "## 7. Workflows Disponibles", "el título de § 7");
+  md = replaceOnce(
+    md,
+    /^- \*\*🔍 Inspector:\*\* audita contra las skills\/rules de seguridad.*$/m,
+    () =>
+      "- **🔍 Inspector:** audita contra `security.md`, `ui-ux.md` y `architecture.md` — si detecta problema crítico, bloquea entrega y corrige primero",
+    "la línea del Inspector de § 8"
+  );
+  // Sin la bandera "m": el "$" del final tiene que ser el fin del texto, no de una línea.
+  md = replaceOnce(
+    md,
+    /> Esto es una \*\*auto-revisión inline\*\*[\s\S]*?(?=\n(?!>)|$)/,
+    () =>
+      [
+        "> Esto es una **auto-revisión inline** en el mismo turno. Para trabajo delegado,",
+        "> en contexto aislado, usar `invoke_subagent` (`research`, `browser` o `self`)",
+        "> por decisión explícita, no en cada tarea de código.",
+      ].join("\n"),
+    "la nota de subagentes de § 8"
+  );
+  return md;
+}
+
+/** El `GEMINI.md` de Antigravity, armado desde `core/CORE.md` del repo. */
+export function buildGeminiCore(repo) {
+  return buildGeminiMd(readCore(repo, "core", "CORE.md")).trimEnd() + "\n";
 }
 
 /** @returns {{ tool: string, label: string, targets: { root: string, label: string, files: Record<string, string> }[] }[]} */
@@ -69,7 +121,7 @@ export function buildGlobalKits(items, repo) {
     for (const item of [...pick("antigravity", ["rule", "skill", "command", "agent"]), firstDatabase("antigravity")]) {
       for (const f of item.files) files[map(f.destPath)] = f.content;
     }
-    files["GEMINI.md"] = readCore(repo, ".gemini", "GEMINI.md").trimEnd() + "\n";
+    files["GEMINI.md"] = buildGeminiCore(repo);
     kits.push({ tool: "antigravity", label: "Antigravity", targets: [{ root: ".gemini", label: "Antigravity", files }] });
   }
 

@@ -10,7 +10,7 @@ comunicación, planificar antes de actuar, stack, naming, `/docs`,
 auto-revisión) viven en el núcleo de cada tool y no se duplican acá:
 
 - Claude Code → `core/CORE.md` (importado desde `CLAUDE.md`).
-- Antigravity → `.gemini/GEMINI.md`.
+- Antigravity → `.gemini/GEMINI.md` (derivado de `core/CORE.md`, ADR-044).
 - Otra herramienta (Codex, Cursor, Copilot…) → tomar `core/CORE.md` como
   referencia.
 
@@ -22,7 +22,7 @@ auto-revisión) viven en el núcleo de cada tool y no se duplican acá:
 |---|---|
 | `core/CORE.md` | Núcleo Always On — fuente del `AGENTS.md` neutral y del `CLAUDE.md` que reciben los kits |
 | `core/agents-map.md` | Plantilla del `AGENTS.md` de los kits: solo lo esencial del proyecto, sin las reglas generales (ADR-036) |
-| `.gemini/GEMINI.md` | Núcleo Always On del kit de Antigravity |
+| `.gemini/GEMINI.md` | Núcleo Always On del kit de Antigravity. **Derivado** de `core/CORE.md`: no se edita a mano (ADR-044) |
 | `.agents/rules/` | Las 9 rules técnicas — fuente única para ambos tools |
 | `.agents/skills/` | Skills del kit — se copian tal cual a los dos tools. Incluye los 7 workflows (skills con `metadata: kind: workflow`, ADR-020): Claude los recibe como `.claude/commands/` |
 | `.agents/agents/` | 7 subagentes de Antigravity (fuente e instalación local) |
@@ -44,12 +44,12 @@ Editar siempre la fuente, nunca un derivado.
   manifest y los kits): `.agents/rules/`, `.agents/skills/` (workflows incluidos),
   `.agents/agents/`, `core/CORE.md`, `core/agents-map.md`,
   `.claude/agents/`, `.claude/hooks/` y `docs-templates/`.
-- **Los núcleos del kit global no tienen fuente propia**: `~/.claude/CLAUDE.md`
-  y `~/.codex/AGENTS.md` salen de `core/CORE.md`, y `~/.gemini/GEMINI.md`, de
-  `.gemini/GEMINI.md`. El `AGENTS.md` de un proyecto nuevo sale de
-  `core/agents-map.md` (ADR-036). Si se reescribe el título, § 5, § 7 o la nota
-  de subagentes de § 8 en `CORE.md`, el armado falla a propósito: ajustar
-  `scripts/lib/global-kit.mjs`.
+- **Los núcleos del kit global no tienen fuente propia**: `~/.claude/CLAUDE.md`,
+  `~/.codex/AGENTS.md` y `~/.gemini/GEMINI.md` salen de `core/CORE.md`. El
+  `AGENTS.md` de un proyecto nuevo sale de `core/agents-map.md` (ADR-036). Si se
+  reescribe el título, § 3 punto 2, § 5, § 6, el título de § 7, la línea del
+  Inspector o la nota de subagentes de § 8 en `CORE.md`, el armado falla a
+  propósito: ajustar `scripts/lib/global-kit.mjs`.
 - **Lo que viaja a los proyectos no cita el núcleo:** comandos, skills propias,
   agentes, rules y plantillas dicen la regla en el lugar, sin "§ N" ni
   "Regla de Oro". Otra IA no tiene el núcleo. El generador falla si aparece
@@ -68,6 +68,8 @@ Editar siempre la fuente, nunca un derivado.
     cualquier workflow o rule.
   - `.claude-plugin/plugin.json` y `marketplace.json` ←
     `node scripts/build-plugin.mjs`.
+  - `.gemini/GEMINI.md` ← `node scripts/sync-gemini-core.mjs` después de editar
+    `core/CORE.md` (ADR-044).
   - `site/public/manifest.json` y `site/public/global-kit/` ← los regenera
     `prebuild`/`predev` del sitio.
   - La tabla de tokens de `README.md` y `README.es.md` ← `python scripts/update-token-table.py`.
@@ -75,21 +77,24 @@ Editar siempre la fuente, nunca un derivado.
   no editarlas — se actualizan reinstalando (ver `skills-lock.json` y README
   § Skills de diseño de terceros).
 
-## Paridad CORE/GEMINI
+## CORE → GEMINI
 
-`core/CORE.md` y `.gemini/GEMINI.md` se mantienen a mano en paralelo. Si se
-edita una sección compartida (§ 0–§ 8) en uno, replicar el cambio en el otro en
-el mismo commit y verificar con `python scripts/check-core-parity.py`.
+`core/CORE.md` es la única fuente del núcleo. `.gemini/GEMINI.md` se genera de
+ahí: se edita `CORE.md` y se corre `node scripts/sync-gemini-core.mjs` en el
+mismo commit (`--check` falla si quedó atrás). El kit y el sitio lo arman
+directo desde `CORE.md`, sin pasar por el archivo.
 
-Difieren a propósito solo en: título, § 3 punto 2 (fallback de documentación
-por tool), § 6 (nombres de la jerarquía) y la nota de subagentes de § 8.
+Lo propio de Antigravity son 6 puntos, escritos en `buildGeminiMd()` de
+`scripts/lib/global-kit.mjs`: el título, § 3 punto 2 (fallback de documentación),
+§ 6 (jerarquía), el título de § 7 ("Workflows"), la línea del Inspector y la
+nota de subagentes de § 8. Un cambio en esos puntos de `CORE.md` se replica ahí.
 
 ## Comandos
 
 ```bash
 node scripts/sync-claude-kit.mjs          # regenera comandos y rules→skills de Claude
 node scripts/build-plugin.mjs --check     # falla si el plugin quedó atrás de la fuente
-python scripts/check-core-parity.py       # paridad CORE.md ↔ GEMINI.md
+node scripts/sync-gemini-core.mjs         # regenera .gemini/GEMINI.md desde CORE.md (--check: falla si quedó atrás)
 node scripts/install-global.mjs           # ¿kit global al día? --write lo instala en ~/.claude, ~/.gemini, ~/.codex y ~/.agents (ADR-038)
 node scripts/new-video-project.mjs <dir> # copia el kit de video a un proyecto, sin pisar archivos (ADR-043)
 node scripts/test-readonly-bash.mjs       # casos del hook de solo lectura de los revisores

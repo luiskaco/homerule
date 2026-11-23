@@ -6,6 +6,7 @@ Registro de cambios relevantes del proyecto **AI Rules Hub / makeRuleIA**, tanto
 
 ### Cambios
 
+- **`GEMINI.md` se genera desde `CORE.md`** (ADR-044, T-15): el núcleo de Antigravity deja de mantenerse a mano. Lo propio de Antigravity son 6 puntos escritos en el generador y el resto sale de `CORE.md`. `node scripts/sync-gemini-core.mjs` lo regenera y `--check` falla si queda atrás. Se borra `check-core-parity.py`. El contenido sale idéntico al de antes, así que el kit de Antigravity no cambia.
 - **Kit de video: skills opcionales** (ADR-043): el `AGENTS.md` de la plantilla sugiere los paquetes oficiales de Remotion, HyperFrames y ElevenLabs cuando faltan, sin instalar nada sin permiso.
 - **Kit de video alineado con HyperFrames y Remotion** (ADR-043): lo generado para un video va directo a `montaje/assets/` (HyperFrames) o `montaje/public/` (Remotion), sin copia en `material/`, que queda para edición a mano. La tabla "Dónde va cada cosa" trae las dos herramientas lado a lado.
 - **Kit de video: un montaje por video** (ADR-043): el proyecto de montaje va en `videos/NN-tema/montaje/` y `herramientas/` queda para lo compartido. La plantilla de `AGENTS.md` suma la tabla "Dónde va cada cosa" y una revisión antes de cerrar cada video, para que nada quede fuera de lugar.
