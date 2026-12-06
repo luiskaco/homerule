@@ -49,6 +49,7 @@
 | ADR-040 | Primera vista en inglés: el sitio abre en inglés y el README principal es en inglés | Aceptada |
 | ADR-041 | Freno de secretos al commitear: hook de git global para cualquier IA | Aceptada |
 | ADR-042 | Stack Chooser dentro del sitio, como una página más del menú | Aceptada |
+| ADR-043 | Kit de video: plantilla por proyecto, solo en el repo | Aceptada |
 
 ---
 
@@ -1166,3 +1167,30 @@ ADR-006 sigue vigente en lo demás: el híbrido tiene su propio `tool` y sus ite
 - `makeStackWork` queda sin nada propio y se elimina: el sitio es la única versión que se mantiene (el proyecto nació para ser parte de Homerule). Se borra después de mergear esta rama.
 - Es una función nueva dentro de la pausa del kit: se hizo como excepción pedida por el autor (ver `docs/kit-pause.md`).
 - El catálogo en español hace que la versión en inglés sea mixta hasta traducirlo.
+
+## ADR-043 — Kit de video: plantilla por proyecto, solo en el repo
+
+**Estado:** Aceptada (2026-12-06).
+
+**Contexto:** El autor edita videos con IA y cada canal nuevo lo arma copiando a mano el `AGENTS.md`, los docs y las carpetas del anterior (`serie/`, `_archivo/`, una carpeta por video). Hace falta una base de trabajo para proyectos de video, distinta del kit de software.
+
+**Decisión:**
+
+- Una fuente nueva, `video-kit/template/`: `AGENTS.md` con la estructura y las reglas de trabajo, `CLAUDE.md` que lo importa, 4 docs cortos para video y las carpetas base (`recursos/`, `referencias/`, `videos/`, `_archivo/`).
+- Va dentro de cada proyecto, no en la carpeta personal: las reglas de video solo tienen sentido ahí, y cada canal agrega lo suyo en su `AGENTS.md`.
+- No fija herramienta de montaje (HyperFrames, Remotion o un editor): se decide en cada proyecto.
+- Las carpetas opcionales (`serie/`, `herramientas/`, `guion.md`, `prompts/`) no vienen creadas: la IA las crea cuando el proyecto las necesita.
+- Se instala con `node scripts/new-video-project.mjs <carpeta>`, que nunca pisa un archivo existente.
+- Es de uso personal: no tiene página en el sitio, no entra en el manifest, en el kit global ni en el plugin.
+
+**Alternativas consideradas:**
+
+- **Una regla más del kit global:** una sola instalación, pero le llega a cualquier usuario de Homerule y no deja la estructura ni los docs en el proyecto.
+- **Pestaña propia en el sitio:** suma traducciones, build y una descarga pública para algo de uso personal.
+- **Repo aparte:** separa algo chico de las demás reglas del autor sin ganar nada.
+- **Instalador con preguntas** (¿tiene personajes?): más limpio, pero más código que crear la carpeta cuando hace falta.
+
+**Consecuencias:**
+
+- La plantilla no pasa por los guards del generador (`assertNoCoreReferences()`): al editarla, no citar el núcleo.
+- Los proyectos de video que ya existen no se migran solos; se puede correr el comando sobre ellos, porque solo agrega lo que falta.
