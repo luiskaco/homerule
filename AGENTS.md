@@ -34,6 +34,7 @@ auto-revisión) viven en el núcleo de cada tool y no se duplican acá:
 | `scripts/` | Generadores y guards (ver Comandos) |
 | `site/` | Sitio Next.js 16 (App Router, React 19, next-intl, Tailwind 4) — deploy en Vercel |
 | `site/src/stack/` | Motor, catálogo, tipos y tests de Stack Chooser (`/stack`, ADR-042): puros, sin React. La interfaz está en `site/src/components/stack/`. Su documentación de origen está en `docs/stack-chooser/` |
+| `video-kit/` | Kit de video, de uso personal (ADR-043): `template/` es lo que `scripts/new-video-project.mjs` copia a un proyecto de video (`AGENTS.md`, docs cortos y carpetas base). No entra en el sitio, el kit global ni el plugin |
 
 ## Fuente vs. derivados
 
@@ -90,6 +91,7 @@ node scripts/sync-claude-kit.mjs          # regenera comandos y rules→skills d
 node scripts/build-plugin.mjs --check     # falla si el plugin quedó atrás de la fuente
 python scripts/check-core-parity.py       # paridad CORE.md ↔ GEMINI.md
 node scripts/install-global.mjs           # ¿kit global al día? --write lo instala en ~/.claude, ~/.gemini, ~/.codex y ~/.agents (ADR-038)
+node scripts/new-video-project.mjs <dir> # copia el kit de video a un proyecto, sin pisar archivos (ADR-043)
 node scripts/test-readonly-bash.mjs       # casos del hook de solo lectura de los revisores
 node scripts/test-web-guard.mjs           # casos del hook de web-researcher
 node scripts/test-ssh-guard.mjs           # casos del hook de los agentes de servidores
