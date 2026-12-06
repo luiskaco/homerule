@@ -1179,7 +1179,9 @@ ADR-006 sigue vigente en lo demás: el híbrido tiene su propio `tool` y sus ite
 - Una fuente nueva, `video-kit/template/`: `AGENTS.md` con la estructura y las reglas de trabajo, `CLAUDE.md` que lo importa, 4 docs cortos para video y las carpetas base (`recursos/`, `referencias/`, `videos/`, `_archivo/`).
 - Va dentro de cada proyecto, no en la carpeta personal: las reglas de video solo tienen sentido ahí, y cada canal agrega lo suyo en su `AGENTS.md`.
 - No fija herramienta de montaje (HyperFrames, Remotion o un editor): se decide en cada proyecto.
-- Las carpetas opcionales (`serie/`, `herramientas/`, `guion.md`, `prompts/`) no vienen creadas: la IA las crea cuando el proyecto las necesita.
+- `AGENTS.md` trae el paso a paso de un video (idea, guion, material, montaje, revisión, salida y publicación): qué lee y dónde guarda cada paso, y quién aprueba. Las carpetas están al servicio de esos pasos.
+- Los personajes son recursos: van en `recursos/personajes/<nombre>/`, porque se reusan en cada video igual que un fondo. `serie/` queda solo para marca y redes.
+- Las carpetas opcionales (`recursos/personajes/`, `serie/`, `herramientas/`, `guion.md`, `prompts/`) no vienen creadas: la IA las crea cuando el proyecto las necesita.
 - Se instala con `node scripts/new-video-project.mjs <carpeta>`, que nunca pisa un archivo existente.
 - Es de uso personal: no tiene página en el sitio, no entra en el manifest, en el kit global ni en el plugin.
 
