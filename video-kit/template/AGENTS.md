@@ -39,6 +39,10 @@ Carpetas opcionales: se crean recién cuando el proyecto las necesita, no antes.
 - `videos/NN-tema/prompts/` — si el video se genera con IA: lo que se pidió,
   tal cual.
 
+Antes de crear una carpeta que no está en esta lista, revisar si ya existe una
+para lo mismo. Si hace falta una nueva, se anota acá con una línea de para qué
+es, así la próxima IA la usa en vez de inventar otra.
+
 ## Cómo se hace un video
 
 Cada video sigue estos pasos, en orden. Un paso no empieza hasta que el
