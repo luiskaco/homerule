@@ -23,6 +23,7 @@ referencias/      ← inspiración y ejemplos; no entra en ningún video
 videos/
   NN-tema/        ← una carpeta por video, numerada (01-, 02-…)
     material/     ← clips, imágenes y audio de este video
+    montaje/      ← el proyecto de montaje de este video (si es con código)
     salida/       ← solo el video terminado
     _archivo/     ← borradores y versiones viejas de este video
 _archivo/         ← lo descartado de todo el proyecto
@@ -34,14 +35,37 @@ Carpetas opcionales: se crean recién cuando el proyecto las necesita, no antes.
   y caras.
 - `serie/` — si el canal tiene identidad propia: `marca/` (logo, intro, cierre,
   colores) y `redes/` (textos y portadas para publicar).
-- `herramientas/` — el proyecto de montaje (HyperFrames, Remotion) o scripts.
+- `herramientas/` — solo lo que se comparte entre videos: scripts e
+  instrucciones para otras IA. El montaje de cada video no va acá.
 - `videos/NN-tema/guion.md` — si el video lleva guion o voz.
 - `videos/NN-tema/prompts/` — si el video se genera con IA: lo que se pidió,
   tal cual.
 
-Antes de crear una carpeta que no está en esta lista, revisar si ya existe una
-para lo mismo. Si hace falta una nueva, se anota acá con una línea de para qué
-es, así la próxima IA la usa en vez de inventar otra.
+## Dónde va cada cosa
+
+Un montaje por video: todo lo propio de un video vive dentro de su carpeta y no
+se mezcla con el siguiente. Si la herramienta necesita los archivos adentro de
+su proyecto, se copian a `montaje/` desde `material/` o `recursos/`.
+
+| Qué | Dónde |
+|---|---|
+| Guion, listas, notas del video | `videos/NN-tema/guion.md` o `material/` |
+| Pedidos a una IA (texto tal cual) | `videos/NN-tema/prompts/` |
+| Clips, imágenes, voz y audio generados para el video | `videos/NN-tema/material/` |
+| Proyecto de montaje del video (escenas, scripts propios) | `videos/NN-tema/montaje/` |
+| Borradores renderizados | dentro de `montaje/` o en `videos/NN-tema/_archivo/` |
+| Video aprobado | `videos/NN-tema/salida/` |
+| Lo que se reusa entre videos (personajes, sonidos, logo, fondos) | `recursos/` |
+| Scripts e instrucciones que sirven para todos los videos | `herramientas/` |
+| Inspiración y videos de ejemplo | `referencias/` |
+
+- **Video nuevo con montaje:** se arranca copiando el `montaje/` del video
+  anterior y se limpia lo que no aplica.
+- **Algo nuevo que sirve para otros videos** (un icono, un sonido) se copia
+  también a `recursos/`.
+- **Antes de crear una carpeta que no está en esta tabla**, revisar si ya
+  existe una para lo mismo. Si hace falta una nueva, se suma una fila acá, así
+  la próxima IA la usa en vez de inventar otra.
 
 ## Cómo se hace un video
 
@@ -56,14 +80,17 @@ anterior quedó hecho. Si el usuario pide saltear uno, se saltea y se anota.
 3. **Material.** Se genera o se junta lo que falta: imágenes, clips, voz,
    sonidos. Lo que se le pide a una IA se guarda tal cual en `prompts/`; lo
    generado va a `material/`. Lo reusable que ya existe se toma de `recursos/`,
-   no se copia ni se regenera. Si hay personaje, se compara con su modelo.
-4. **Montaje.** Se arma el video con la herramienta del proyecto, tomando todo
-   de `material/` y `recursos/`. Las pruebas intermedias no van a `salida/`.
+   no se regenera. Si hay personaje, se compara con su modelo.
+4. **Montaje.** Se arma el video con la herramienta del proyecto, en
+   `videos/NN-tema/montaje/` si es con código, tomando todo de `material/` y
+   `recursos/`. Las pruebas intermedias no van a `salida/`.
 5. **Revisión.** Se mira entero, con sonido, contra el "video listo" de
    `docs/01_PRD.md`. Lo que falla vuelve al paso que corresponde. Lo aprueba el
    usuario.
 6. **Salida.** El video aprobado va a `videos/NN-tema/salida/` con su nombre
-   final. Borradores y versiones viejas, a `_archivo/`.
+   final. Borradores y versiones viejas, a `_archivo/`. Se revisa que no
+   quede nada fuera de "Dónde va cada cosa": archivos sueltos en la raíz o
+   archivos de un video en otro.
 7. **Publicación** (si aplica). Título, descripción y portada; se publica solo
    con el permiso del usuario. Se cierra la tarea y queda una línea en
    `docs/04_CHANGELOG.md`.

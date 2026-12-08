@@ -6,6 +6,7 @@ Registro de cambios relevantes del proyecto **AI Rules Hub / makeRuleIA**, tanto
 
 ### Cambios
 
+- **Kit de video: un montaje por video** (ADR-043): el proyecto de montaje va en `videos/NN-tema/montaje/` y `herramientas/` queda para lo compartido. La plantilla de `AGENTS.md` suma la tabla "Dónde va cada cosa" y una revisión antes de cerrar cada video, para que nada quede fuera de lugar.
 - **Kit de video** (ADR-043): `video-kit/` trae la plantilla de un proyecto de video (`AGENTS.md` con el paso a paso de cada video, la estructura y las reglas, docs cortos y carpetas base) y `node scripts/new-video-project.mjs <carpeta>` la copia sin pisar nada. Los personajes van en `recursos/personajes/`. No fija herramienta de montaje y es solo del repo.
 - **Stack Chooser revisa el hosting:** cada hosting dice qué puede publicar, y si no cubre el frontend o el backend elegidos aparece un aviso (por ejemplo, GitHub Actions programado para una web o Vercel con Laravel). En apps móviles y de escritorio, que el backend necesite otro hosting es solo informativo. Go y Ruby cuentan como segundo lenguaje.
 - **Stack Chooser: 7 tecnologías nuevas y modal que cierra al tocar afuera.** Suma Angular, React Router 7 (ex Remix), Go, Ruby on Rails, Neon, Auth0 y la API de Gemini, todas sin verificar todavía. Lemon Squeezy quedó afuera porque anunció su cierre.
