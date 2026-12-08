@@ -1180,6 +1180,7 @@ ADR-006 sigue vigente en lo demás: el híbrido tiene su propio `tool` y sus ite
 - Va dentro de cada proyecto, no en la carpeta personal: las reglas de video solo tienen sentido ahí, y cada canal agrega lo suyo en su `AGENTS.md`.
 - No fija herramienta de montaje (HyperFrames, Remotion o un editor): se decide en cada proyecto.
 - `AGENTS.md` trae el paso a paso de un video (idea, guion, material, montaje, revisión, salida y publicación): qué lee y dónde guarda cada paso, y quién aprueba. Las carpetas están al servicio de esos pasos.
+- Un montaje por video (2026-12-08): el proyecto de montaje vive en `videos/NN-tema/montaje/`, no en `herramientas/`, que queda para lo compartido. Con un solo montaje para todos los videos, la IA copiaba ahí todo lo de cada video y se mezclaban. `AGENTS.md` trae la tabla "Dónde va cada cosa" y la revisión antes de cerrar.
 - Los personajes son recursos: van en `recursos/personajes/<nombre>/`, porque se reusan en cada video igual que un fondo. `serie/` queda solo para marca y redes.
 - Las carpetas opcionales (`recursos/personajes/`, `serie/`, `herramientas/`, `guion.md`, `prompts/`) no vienen creadas: la IA las crea cuando el proyecto las necesita.
 - Se instala con `node scripts/new-video-project.mjs <carpeta>`, que nunca pisa un archivo existente.
