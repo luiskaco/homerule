@@ -137,6 +137,7 @@
     "descriptions": {
       "01_PRD": "Product requirements — each with an ID (RF-01), a priority and verifiable acceptance criteria.",
       "02_TASKS": "Open work only, 10 tasks at most, plus where things stand, so anyone (or any AI) can pick it up.",
+      "BACKLOG": "Optional — waiting tasks once 02_TASKS hits its limit. Not read at session start.",
       "03_DECISIONS": "ADRs with a one-line index: the AI reads the index and opens only the decision it needs.",
       "04_CHANGELOG": "One line per change, newest first. Archived by year.",
       "ARCHITECTURE": "Optional — components, APIs, integrations, environment variables and infrastructure.",
