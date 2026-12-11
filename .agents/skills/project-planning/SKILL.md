@@ -19,8 +19,7 @@ archivos, carpetas ni convenciones propias.
 
 - Proyecto nuevo, o una tarea con más de una arquitectura válida, que afecta
   más de 3 archivos existentes o que incluye algo irreversible (migración,
-  cambio de schema, borrado de datos). Es el mismo umbral que el subagente
-  `planner`.
+  cambio de schema, borrado de datos).
 - Para cambios chicos o incrementales, usar el workflow `/new-feature` en su
   lugar (solo toca `02_TASKS.md` y, si corresponde, `03_DECISIONS.md`).
 
@@ -49,8 +48,8 @@ archivos, carpetas ni convenciones propias.
    pasa a ser un test. Presentar y esperar aprobación antes de seguir.
 2. **`ARCHITECTURE.md`** — Visión general, componentes, flujo de datos, APIs,
    integraciones y riesgos, indicando qué `RF-xx` implementa cada parte. Si
-   hay más de un enfoque válido, invocar al subagente `planner` para comparar
-   trade-offs antes de fijarlo.
+   hay más de un enfoque válido, presentar 2–3 con sus trade-offs y una
+   recomendación antes de fijarlo.
 3. **`DATA_MODEL.md`** — Solo si el proyecto guarda datos propios: entidades
    y campos.
 4. **`TESTING.md`** — Cómo se va a verificar cada requisito: niveles de
@@ -86,6 +85,5 @@ Corregir inline y seguir — no hace falta una segunda pasada de revisión.
   tardar en el primer deploy, cuando hay algo real que operar.
 - No saltar directo a `02_TASKS.md` sin pasar por los documentos anteriores en proyectos o
   iniciativas grandes — para cambios chicos ya está `/new-feature`.
-- No resolver solo una decisión arquitectónica ambigua: delegar al subagente
-  `planner` y esperar la respuesta del usuario antes de fijarla en
-  `ARCHITECTURE.md`.
+- No resolver solo una decisión arquitectónica ambigua: presentar las opciones
+  y esperar la respuesta del usuario antes de fijarla en `ARCHITECTURE.md`.

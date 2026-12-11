@@ -674,7 +674,7 @@
     "noteUpdate": "Para actualizar, bajá el ZIP de nuevo y repetí los pasos: instala lo nuevo y borra lo que el kit ya no trae.",
     "noteSafe": "Guarda un respaldo de lo que pisa y nunca toca un archivo tuyo con el mismo nombre: lo muestra como conflicto.",
     "pluginTitle": "Claude Code también como plugin",
-    "pluginBody": "Si preferís que se actualice solo, el kit de Claude Code también se instala como plugin. Trae las rules, skills, comandos y los 8 subagentes por defecto; los de servidores van solo en el ZIP.",
+    "pluginBody": "Si preferís que se actualice solo, el kit de Claude Code también se instala como plugin. Trae las rules, skills, comandos y los 4 subagentes por defecto; los de servidores van solo en el ZIP.",
     "nextTitle": "Después",
     "nextBody": "En cada proyecto, bajá <link>el arranque del proyecto</link>: docs/ y AGENTS.md."
   },

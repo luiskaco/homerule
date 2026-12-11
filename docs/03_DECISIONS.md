@@ -50,6 +50,8 @@
 | ADR-041 | Freno de secretos al commitear: hook de git global para cualquier IA | Aceptada |
 | ADR-042 | Stack Chooser dentro del sitio, como una página más del menú | Aceptada |
 | ADR-043 | Kit de video: plantilla por proyecto, solo en el repo | Aceptada |
+| ADR-044 | `GEMINI.md` se genera desde `CORE.md`: fin de la paridad manual | Aceptada |
+| ADR-045 | Menos subagentes: se divide por contexto, no por tipo de problema | Aceptada |
 
 ---
 
@@ -758,6 +760,8 @@ Si alguna falla, el diseño se ajusta en este ADR antes de pasarlo a Aceptada.
 
 ## ADR-027 — Menos subagents en Claude Code y menos tokens por turno
 
+> Actualizada por ADR-045 (2026-12-11): 4 subagentes por defecto en Claude Code y 3 en Antigravity; `/bug-fix` ya no delega.
+
 **Fecha:** 2026-10-27
 **Estado:** Aceptada
 
@@ -1199,3 +1203,58 @@ ADR-006 sigue vigente en lo demás: el híbrido tiene su propio `tool` y sus ite
 
 - La plantilla no pasa por los guards del generador (`assertNoCoreReferences()`): al editarla, no citar el núcleo.
 - Los proyectos de video que ya existen no se migran solos; se puede correr el comando sobre ellos, porque solo agrega lo que falta.
+
+## ADR-044 — `GEMINI.md` se genera desde `CORE.md`: fin de la paridad manual
+
+**Estado:** Aceptada (2026-11-23).
+
+**Contexto:** `core/CORE.md` y `.gemini/GEMINI.md` se mantenían a mano en paralelo, con un guard (`check-core-parity.py`) que avisaba si divergían. Entre los dos solo difieren 6 puntos (8 líneas). El `CLAUDE.md` y el `AGENTS.md` de Codex ya se derivaban de `CORE.md` por código en `global-kit.mjs`: Antigravity era el único núcleo escrito a mano. Cada cambio de texto compartido obligaba a editar los dos archivos en el mismo commit. ADR-016 ya había descartado otra fuente a mano por sumar paridad manual.
+
+**Decisión:**
+
+- `buildGeminiMd()` en `scripts/lib/global-kit.mjs` arma `GEMINI.md` desde `CORE.md` con 6 reemplazos: título, § 3 punto 2, § 6, título de § 7, línea del Inspector y nota de subagentes de § 8. Cada reemplazo falla si no encuentra su ancla, como los de Claude y Codex.
+- El kit global y el item `global:GEMINI.md` del manifest se arman directo desde `CORE.md`.
+- `.gemini/GEMINI.md` sigue en el repo como derivado, regenerado con `scripts/sync-gemini-core.mjs` (`--check` falla si queda atrás). Sigue porque la tabla de tokens lo lee y porque no se comprobó si una sesión de Antigravity en este repo lo carga.
+- Se borra `scripts/check-core-parity.py`: ya no hay dos textos que comparar.
+- El primer `GEMINI.md` generado salió idéntico, byte a byte, al que estaba en el repo (10 529 bytes). El kit de Antigravity no cambia.
+
+**Alternativas consideradas:**
+
+- **Marcas por herramienta dentro de `CORE.md`** (bloques propios de Gemini): meten texto de Antigravity en un archivo que `CLAUDE.md` importa y que Claude carga en cada turno. Descartada.
+- **Una plantilla aparte con huecos:** es otra fuente a mano, lo mismo que ADR-016 descartó.
+- **Dejar la paridad manual con el guard:** funcionaba, pero cada cambio compartido seguía exigiendo doble edición.
+
+**Consecuencias:**
+
+- Cuatro puntos de `CORE.md` pasan a romper el armado a propósito si se reescriben: § 3 punto 2, § 6, el título de § 7 y la línea del Inspector. El título y la nota de § 8 ya estaban protegidos por Claude y Codex. Hay que ajustar `buildGeminiMd()`.
+- El resto de `CORE.md` llega solo a Antigravity.
+- Quien tiene `~/.gemini/GEMINI.md` instalado no necesita reinstalar: el contenido es el mismo.
+- Lo demás que difiere entre Claude y Antigravity (agentes, rules, workflows) sigue separado por diseño (ADR-006).
+
+## ADR-045 — Menos subagentes: se divide por contexto, no por tipo de problema
+
+**Fecha:** 2026-12-11
+**Estado:** Aceptada
+
+**Contexto:** El artículo de Anthropic sobre cuándo integrar subagentes en el ciclo principal recomienda dividir el trabajo según el contexto que necesita, no según el tipo de problema, y fusionar a los especialistas que leen los mismos datos y se llaman juntos. El kit tenía 8 subagentes por defecto en Claude Code y 5 en Antigravity, armados por especialidad. Cada uno arranca en frío, vuelve a leer el proyecto y su descripción se carga en todos los turnos. Tres necesitaban justo lo que no reciben: el contexto de la conversación.
+
+**Decisión:**
+
+- **Claude Code, de 8 a 4 por defecto:**
+  - `ui-reviewer` se fusiona en `code-reviewer`: los dos usan Sonnet, leen el mismo diff y se llamaban juntos al cerrar. La parte de interfaz se revisa solo si el diff toca componentes, páginas o estilos, y solo se leen las skills de lo que el diff toca.
+  - Salen `planner`, `debugger` y `test-writer`: planificar, depurar y escribir tests se hacen en la conversación principal, con la skill `project-planning`, el comando `/bug-fix` y la skill `tdd`.
+  - Quedan `security-auditor` y `db-migration-reviewer` (Opus, llamados en momentos puntuales) y `web-researcher` (lo aísla el hook `web-guard`). `server-inspector` y `server-operator` siguen solo en el ZIP.
+- **Antigravity, de 5 a 3 por defecto:** salen `backend` y `frontend`, que implementaban en paralelo por tipo de problema. Quedan `auditor`, `security` y `web-researcher`.
+- El criterio de ADR-027 sigue: un subagente queda si lee mucho y devuelve un veredicto corto, o si necesita aislamiento por seguridad.
+
+**Alternativas consideradas:**
+
+- **Un solo revisor para todo** (código, interfaz, seguridad y migraciones): descartada, como en ADR-027. Seguridad y migraciones corren en Opus; mezclarlas encarece cada revisión o revisa peor.
+- **Medir con pruebas antes de fusionar,** como pide el artículo: el kit no tiene un juego de pruebas para agentes. Se decide a criterio y se revisa si baja la calidad de las revisiones.
+- **Dejarlos y solo acortar las descripciones:** baja tokens, pero no el costo de cada arranque en frío ni la pérdida de contexto.
+
+**Consecuencias:**
+
+- Quien invocaba a un agente que salió por nombre ahora lo hace en la conversación principal; `/bug-fix` ya no delega.
+- Las instalaciones existentes conservan los archivos viejos: el instalador global los marca para borrar, y en los proyectos hay que borrarlos a mano o con `remove-project-kit.mjs`.
+- Actualiza ADR-027 en el número de agentes y en la delegación de `/bug-fix`.

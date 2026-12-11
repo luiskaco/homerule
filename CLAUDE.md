@@ -8,7 +8,7 @@ distribuye (dogfooding) — las reglas globales se importan del archivo fuente:
 
 ---
 
-Las particularidades del repo (fuente vs. derivados, paridad CORE/GEMINI,
+Las particularidades del repo (fuente vs. derivados, CORE → GEMINI,
 comandos, convenciones, `/docs`) viven en `AGENTS.md`, compartido con
 cualquier otro agente de código. Se importa acá porque, con un `CLAUDE.md`
 presente, Claude Code no lo lee solo (ADR-015):

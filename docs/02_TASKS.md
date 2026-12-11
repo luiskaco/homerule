@@ -7,7 +7,7 @@
 
 ## Dónde quedó
 
-- **Última actualización:** 2026-11-13
+- **Última actualización:** 2026-11-23
 - **Dónde quedó:** kit global, sitio simple (Homerule) y freno de secretos al commitear (ADR-041) en `main` y en Vercel; 26 proyectos migrados. Falta fusionar makeControlHubk40 (fusionar despliega a producción).
 - **Próximo paso:** llevar los globales y el freno de secretos a la otra PC (T-04, paso 6 de `docs/kit-pause.md`); revisión de la pausa el 2026-11-19 (T-03).
 - **Bloqueos:** ninguno.

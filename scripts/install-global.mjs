@@ -17,7 +17,8 @@
 //   node install.mjs --from <kit.json>   # instala un kit puntual
 //
 // Registra lo instalado en .kit-installed.json y, en la próxima corrida, borra
-// lo que el kit ya no trae. Nunca pisa un archivo que no instaló él, salvo con
+// lo que el kit ya no trae. En los núcleos conserva la sección "## Local (solo esta
+// máquina)", que va al final. Nunca pisa un archivo que no instaló él, salvo con
 // --force. No toca los hooks de Antigravity ni el hook de datos personales (ADR-034).
 // Solo usa módulos de Node: tiene que correr suelto, fuera del repo.
 import { spawnSync } from "node:child_process";
@@ -35,6 +36,8 @@ const FROM = args.includes("--from") ? args[args.indexOf("--from") + 1] : null;
 const STAMP = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
 
 const MACHINE_BLOCK = /\n*<!-- codebase-memory-mcp:start -->[\s\S]*?<!-- codebase-memory-mcp:end -->\n*/;
+// Sección propia de la máquina: desde este título hasta el final del archivo. El kit nunca la trae ni la pisa.
+const LOCAL_SECTION = /\n(?:---\n+)?## Local \(solo esta máquina\)[\s\S]*$/;
 
 // --- 1. Qué kits instalar ----------------------------------------------------------
 function loadKits() {
@@ -104,11 +107,15 @@ for (const { root, label, files } of targets) {
   for (const [rel, rawContent] of files) {
     const target = join(root, rel);
     const current = existsSync(target) ? readFileSync(target, "utf8") : null;
-    // Los dos núcleos conservan el final de línea y el bloque de codebase-memory de esta máquina.
+    // Los núcleos conservan el final de línea, el bloque de codebase-memory y la sección
+    // "## Local (solo esta máquina)" de esta máquina.
     let content = rawContent;
     if (CORE_FILES.has(rel)) {
-      const block = current?.replace(/\r\n/g, "\n").match(MACHINE_BLOCK);
+      const normalized = current?.replace(/\r\n/g, "\n") ?? "";
+      const local = normalized.match(LOCAL_SECTION);
+      const block = normalized.replace(LOCAL_SECTION, "").match(MACHINE_BLOCK);
       if (block) content = `${content.trimEnd()}\n\n${block[0].trim()}\n`;
+      if (local) content = `${content.trimEnd()}\n${local[0].trimEnd()}\n`;
       if (current?.includes("\r\n")) content = content.replace(/\n/g, "\r\n");
     }
     if (current === content) {

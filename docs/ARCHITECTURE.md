@@ -17,7 +17,7 @@ generador emite el formato nativo de cada tool.
 | Componente | Responsabilidad |
 |---|---|
 | `.agents/rules/` | 9 rules técnicas con trigger (`model_decision`/`glob`) — fuente única para ambos tools |
-| `.gemini/GEMINI.md` + `core/CORE.md` | Núcleo Always On por tool — se mantienen en paridad manual (ver `AGENTS.md` raíz) |
+| `core/CORE.md` + `.gemini/GEMINI.md` | Núcleo Always On: `CORE.md` es la fuente y `GEMINI.md` (Antigravity) se genera de ahí (ADR-044) |
 | `.agents/skills/` (workflows) | 7 workflows como skills con `metadata: kind: workflow` (ADR-020) — fuente de los comandos de Claude Code |
 | `.claude/agents/` | 9 subagentes de Claude Code (fuente y a la vez instalación local del repo) |
 | `.agents/skills/` + `.claude/skills/` | Skills externas: las primeras se empaquetan, las segundas son vendorizadas para uso local |
@@ -26,7 +26,7 @@ generador emite el formato nativo de cada tool.
 | `site/src/lib/presets.ts` | Define los stacks y qué items preselecciona cada uno |
 | `BuildClient` + `zip.ts` | Filtra por tool, arma el ZIP en el navegador (jszip) |
 | `scripts/sync-claude-kit.mjs` | Regenera los derivados locales de Claude Code: `.claude/commands/` y las rules como `.claude/skills/<id>/` |
-| `scripts/check-core-parity.py` | Verifica que `CORE.md` y `GEMINI.md` no divergieron en las secciones compartidas |
+| `scripts/sync-gemini-core.mjs` | Regenera `.gemini/GEMINI.md` desde `CORE.md`; con `--check` falla si quedó atrás |
 | `scripts/update-token-table.py` | Regenera la tabla de tokens del README |
 | `scripts/hooks/stack-conventions-reminder.mjs` | Hook PostToolUse — replica en Claude Code el trigger `glob` de `stack-conventions.md` |
 
@@ -49,8 +49,8 @@ fuente (markdown en raíz)
 
 ### Riesgos y mitigaciones
 
-- **Deriva CORE/GEMINI** (dos archivos casi idénticos a mano) → regla de
-  paridad en `AGENTS.md` raíz: replicar en el mismo commit.
+- **Deriva CORE/GEMINI** → `GEMINI.md` se genera de `CORE.md` (ADR-044) y
+  `sync-gemini-core.mjs --check` falla si queda atrás.
 - **Deriva de derivados** (`.claude/commands/`, tabla de tokens) → scripts de
   regeneración, nunca edición manual.
 - **Skills de terceros desactualizadas** → `skills-lock.json` (las de
@@ -98,7 +98,7 @@ en el proyecto destino (ADR-008).
 | Script | Cuándo correrlo |
 |---|---|
 | `node scripts/sync-claude-kit.mjs` | Tras editar un workflow o rule — regenera `.claude/commands/` y las rules-skills de `.claude/skills/` |
-| `python scripts/check-core-parity.py` | Tras editar `CORE.md` o `GEMINI.md` — falla si las secciones compartidas divergen |
+| `node scripts/sync-gemini-core.mjs` | Tras editar `CORE.md` — regenera `.gemini/GEMINI.md` (`--check` solo verifica) |
 | `python scripts/update-token-table.py` | Tras editar rules/workflows — regenera la tabla del README |
 | `python scripts/make-desktop-zips.py` | Para subir skills a Claude Desktop — regenera `skills-desktop/` |
 | `npm run generate-manifest` (en `site/`) | Automático en `predev`/`prebuild`; manual si el dev server ya corre |
@@ -110,8 +110,8 @@ en el proyecto destino (ADR-008).
 | Carpeta | Rol |
 |---|---|
 | `.agents/rules/`, `.agents/skills/` | Fuente Antigravity (rules también alimentan los kits de Claude) |
-| `.gemini/` | Núcleo global + workflows de Antigravity (fuente) |
-| `core/CORE.md` | Fuente del `AGENTS.md` neutral de ambos kits y del `CLAUDE.md` de Claude Code (que lo importa) |
+| `.gemini/` | Núcleo global de Antigravity — **derivado** de `core/CORE.md`, se regenera con `scripts/sync-gemini-core.mjs` |
+| `core/CORE.md` | Fuente de los núcleos globales de los tres kits (`CLAUDE.md`, `GEMINI.md` y el `AGENTS.md` de Codex); `CLAUDE.md` del repo lo importa |
 | `core/agents-map.md` | Mapa del proyecto que se suma al `AGENTS.md` de los kits (ADR-016) |
 | `.claude/agents/` | Subagentes de Claude Code — fuente del manifest e instalación local a la vez |
 | `.claude/commands/` | **Derivado** — regenerar con `scripts/sync-claude-kit.mjs` |
@@ -129,7 +129,7 @@ en el proyecto destino (ADR-008).
   `skills-desktop/`) se regeneran por script.
 - El sitio sigue las rules del propio kit (App Router, Server Components,
   next-intl, Tailwind) — la excepción App Router de `architecture.md` aplica.
-- Paridad manual `core/CORE.md` ↔ `.gemini/GEMINI.md` (ver `AGENTS.md` raíz).
+- `.gemini/GEMINI.md` se genera de `core/CORE.md` (ADR-044; ver `AGENTS.md` raíz).
 
 ### Infraestructura
 

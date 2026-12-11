@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, relative, extname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildGlobalKits } from "../../scripts/lib/global-kit.mjs";
+import { buildGeminiCore, buildGlobalKits } from "../../scripts/lib/global-kit.mjs";
 
 const SITE_DIR = fileURLToPath(new URL("..", import.meta.url));
 const REPO_ROOT = join(SITE_DIR, "..");
@@ -104,14 +104,6 @@ const AGENTS_MAP_PATH = join(REPO_ROOT, "core", "agents-map.md");
 // AGENTS.md — estándar abierto que lee cualquier agente (ADR-016)
 // ============================================================
 
-// Bloque que el MCP codebase-memory inyecta en los núcleos de este repo. Es
-// configuración de la máquina del autor, no del kit: no debe llegar a los ZIPs.
-const CODEBASE_MEMORY_BLOCK = /\n*<!-- codebase-memory-mcp:start -->[\s\S]*?<!-- codebase-memory-mcp:end -->\n*/;
-
-function stripMachineBlocks(content) {
-  return content.replace(/\r\n/g, "\n").replace(CODEBASE_MEMORY_BLOCK, "\n");
-}
-
 /**
  * `AGENTS.md` de todos los kits: solo lo esencial del proyecto, sin las reglas
  * generales (ADR-036). Cada herramienta trae las suyas.
@@ -179,7 +171,8 @@ const items = [];
 // ============================================================
 
 {
-  const content = stripMachineBlocks(readFileSync(join(REPO_ROOT, ".gemini", "GEMINI.md"), "utf8"));
+  // Sale de core/CORE.md (ADR-043), sin el bloque de codebase-memory de la máquina del autor.
+  const content = buildGeminiCore(REPO_ROOT);
   items.push({
     id: "global:GEMINI.md",
     category: "global",

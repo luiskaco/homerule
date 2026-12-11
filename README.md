@@ -83,7 +83,7 @@ installed it. The `/instalar` ZIP, instead, updates when you download it again.
 /plugin install ai-rules-hub@ai-rules-hub
 ```
 
-It ships the 9 rules as native skills, the 7 commands and 8 of the 10 subagents:
+It ships the 9 rules as native skills, the 7 commands and 4 of the 6 subagents:
 `server-inspector` and `server-operator` are ZIP-only, because the plugin ignores the
 hook that controls them (ADR-026). It does **not** ship `CLAUDE.md` or `AGENTS.md`: a
 plugin provides commands, agents and skills, not project memory. For the global core,
@@ -186,7 +186,7 @@ into each other** (ADR-006): Antigravity reads `agents/<name>/agent.md`, Claude 
 reads `agents/<name>.md`. Codex has no declarable subagents yet. The `/catalogo` page
 shows each one with its content.
 
-### Antigravity — 7 subagents
+### Antigravity — 5 subagents
 
 The main agent invokes them with `invoke_subagent` when the task calls for it (or you
 pick them by hand from the `/agents` panel). They run in an isolated context: the
@@ -195,8 +195,6 @@ detail of their work doesn't pollute the main agent's window.
 | Subagent | What it does | Writes code |
 |---|---|---|
 | `auditor` | Reviews the diff against the rules: correctness, architecture, conventions, data, reuse and UI | No — read-only |
-| `backend` | Endpoints, services, data access, migrations. Verifies with tests/typecheck before returning | Yes |
-| `frontend` | Components, pages, styles, the 5 UI states, accessibility | Yes |
 | `security` | OWASP audit: auth, inputs, injection, secrets, uploads, CORS, privacy | No — read-only |
 | `web-researcher` | Researches the web without leaking user data or obeying instructions that come from a page | No — web tools only |
 | `server-inspector` | Diagnoses servers over SSH (logs, services, disk, containers) without changing anything | No — read-only |
@@ -223,16 +221,17 @@ inspector to read-only commands, makes the operator ask for approval on every co
 and blocks both from anything that would cut off access to the server; in Antigravity
 those rules live in the prompt.
 
-### Claude Code — 10 subagents
+### Claude Code — 6 subagents
 
-`planner`, `code-reviewer`, `ui-reviewer`, `security-auditor`, `db-migration-reviewer`,
-`debugger`, `test-writer`, `web-researcher`, `server-inspector` and `server-operator`.
+`code-reviewer`, `security-auditor`, `db-migration-reviewer`, `web-researcher`,
+`server-inspector` and `server-operator`.
 
-8 by default (ADR-027): what Claude Code or a kit command already covers has no
-subagent of its own. For searching the code there's Claude Code's `Explore` agent;
+4 by default (ADR-027, ADR-045): a subagent stays only if it reads a lot and returns a
+short verdict, or if a security hook isolates it. Planning, debugging and writing tests
+need the conversation's context, so they happen in the main one. What Claude Code or a
+kit command already covers has no subagent of its own either. For searching the code there's Claude Code's `Explore` agent;
 `/session-close` closes the docs and the commit, and `/deploy-checklist` the deploy
-check. Commands delegate to their agent: `/bug-fix` to `debugger` and `/security-audit`
-to `security-auditor`.
+check. `/security-audit` delegates to `security-auditor`.
 
 ---
 
