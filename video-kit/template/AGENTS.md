@@ -17,15 +17,16 @@ Este proyecto es de contenido (videos), no de software. Leé primero
 ```
 AGENTS.md         ← este archivo
 docs/             ← plan, tareas, decisiones y cambios
-recursos/         ← material que se reusa en varios videos: personajes, música,
-                    sonidos, fondos
+recursos/         ← lo que se reusa en varios videos: personajes, música,
+                    sonidos, logo, fondos
 referencias/      ← inspiración y ejemplos; no entra en ningún video
 videos/
   NN-tema/        ← una carpeta por video, numerada (01-, 02-…)
-    material/     ← clips, imágenes y audio de este video
-    montaje/      ← el proyecto de montaje de este video (si es con código)
-    salida/       ← solo el video terminado
-    _archivo/     ← borradores y versiones viejas de este video
+    guion.md      ← si el video lleva guion o voz
+    prompts/      ← lo que se le pidió a cada IA, tal cual
+    montaje/      ← el proyecto de la herramienta (HyperFrames o Remotion)
+    salida/       ← solo el video terminado y aprobado
+    _archivo/     ← tomas descartadas y versiones viejas de este video
 _archivo/         ← lo descartado de todo el proyecto
 ```
 
@@ -37,33 +38,41 @@ Carpetas opcionales: se crean recién cuando el proyecto las necesita, no antes.
   colores) y `redes/` (textos y portadas para publicar).
 - `herramientas/` — solo lo que se comparte entre videos: scripts e
   instrucciones para otras IA. El montaje de cada video no va acá.
-- `videos/NN-tema/guion.md` — si el video lleva guion o voz.
-- `videos/NN-tema/prompts/` — si el video se genera con IA: lo que se pidió,
-  tal cual.
+- `videos/NN-tema/material/` — solo si el video se edita a mano, sin código:
+  ahí van clips, imágenes y audio.
 
 ## Dónde va cada cosa
 
-Un montaje por video: todo lo propio de un video vive dentro de su carpeta y no
-se mezcla con el siguiente. Si la herramienta necesita los archivos adentro de
-su proyecto, se copian a `montaje/` desde `material/` o `recursos/`.
+**Un archivo vive en un solo lugar.** HyperFrames y Remotion solo leen archivos
+que están adentro de su proyecto, así que la carpeta de archivos de la
+herramienta **es** el material del video: lo generado para el video se guarda
+directo ahí, sin una copia en otro lado.
+
+| Qué | HyperFrames | Remotion |
+|---|---|---|
+| Proyecto del video | `videos/NN-tema/montaje/` | `videos/NN-tema/montaje/` |
+| Voz, imágenes, iconos, clips, sonidos y fuentes del video | `montaje/assets/` | `montaje/public/` |
+| Escenas | `montaje/compositions/` e `index.html` | `montaje/src/` |
+| Borradores renderizados | `montaje/renders/` | `montaje/out/` |
+| Video aprobado | `videos/NN-tema/salida/` | `videos/NN-tema/salida/` |
+
+Para los dos:
 
 | Qué | Dónde |
 |---|---|
-| Guion, listas, notas del video | `videos/NN-tema/guion.md` o `material/` |
+| Guion | `videos/NN-tema/guion.md` |
 | Pedidos a una IA (texto tal cual) | `videos/NN-tema/prompts/` |
-| Clips, imágenes, voz y audio generados para el video | `videos/NN-tema/material/` |
-| Proyecto de montaje del video (escenas, scripts propios) | `videos/NN-tema/montaje/` |
-| Borradores renderizados | dentro de `montaje/` o en `videos/NN-tema/_archivo/` |
-| Video aprobado | `videos/NN-tema/salida/` |
-| Lo que se reusa entre videos (personajes, sonidos, logo, fondos) | `recursos/` |
+| Tomas descartadas y versiones viejas | `videos/NN-tema/_archivo/` |
+| Lo que se reusa entre videos (personajes, sonidos, logo, fondos) | `recursos/`; se **copia** a `assets/` o `public/` del video que lo usa |
 | Scripts e instrucciones que sirven para todos los videos | `herramientas/` |
 | Inspiración y videos de ejemplo | `referencias/` |
 
-- **Video nuevo con montaje:** se arranca copiando el `montaje/` del video
-  anterior y se limpia lo que no aplica.
+- **Video nuevo:** se arranca copiando el `montaje/` del video anterior (sin
+  `node_modules/`, borradores ni archivos propios de ese video) o creando uno
+  nuevo con la herramienta.
 - **Algo nuevo que sirve para otros videos** (un icono, un sonido) se copia
   también a `recursos/`.
-- **Antes de crear una carpeta que no está en esta tabla**, revisar si ya
+- **Antes de crear una carpeta que no está en estas tablas**, revisar si ya
   existe una para lo mismo. Si hace falta una nueva, se suma una fila acá, así
   la próxima IA la usa en vez de inventar otra.
 
@@ -79,11 +88,13 @@ anterior quedó hecho. Si el usuario pide saltear uno, se saltea y se anota.
    usuario lo aprueba antes de seguir.
 3. **Material.** Se genera o se junta lo que falta: imágenes, clips, voz,
    sonidos. Lo que se le pide a una IA se guarda tal cual en `prompts/`; lo
-   generado va a `material/`. Lo reusable que ya existe se toma de `recursos/`,
-   no se regenera. Si hay personaje, se compara con su modelo.
+   generado va directo a `montaje/assets/` (HyperFrames) o `montaje/public/`
+   (Remotion), o a `material/` si se edita a mano. Lo reusable que ya existe
+   se toma de `recursos/`, no se regenera. Si hay personaje, se compara con su modelo.
 4. **Montaje.** Se arma el video con la herramienta del proyecto, en
-   `videos/NN-tema/montaje/` si es con código, tomando todo de `material/` y
-   `recursos/`. Las pruebas intermedias no van a `salida/`.
+   `videos/NN-tema/montaje/` si es con código, con lo que ya está en sus
+   archivos y lo copiado de `recursos/`. Las pruebas intermedias no van a
+   `salida/`.
 5. **Revisión.** Se mira entero, con sonido, contra el "video listo" de
    `docs/01_PRD.md`. Lo que falla vuelve al paso que corresponde. Lo aprueba el
    usuario.
@@ -100,8 +111,8 @@ se puede retomar sin releer todo.
 
 ## Reglas de trabajo
 
-- **Lo que entra y lo que sale, separados.** `recursos/` y `material/` son
-  insumos; `salida/` es solo el video final. Nunca se guarda un borrador en
+- **Lo que entra y lo que sale, separados.** `recursos/` y los archivos del
+  montaje son insumos; `salida/` es solo el video final. Nunca se guarda un borrador en
   `salida/`.
 - **No se borra, se archiva.** Lo descartado o reemplazado va al `_archivo/`
   del video (o al de la raíz si es de todo el proyecto). Borrar de verdad, solo
