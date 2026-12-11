@@ -52,6 +52,7 @@
 | ADR-043 | Kit de video: plantilla por proyecto, solo en el repo | Aceptada |
 | ADR-044 | `GEMINI.md` se genera desde `CORE.md`: fin de la paridad manual | Aceptada |
 | ADR-045 | Menos subagentes: se divide por contexto, no por tipo de problema | Aceptada |
+| ADR-046 | Tareas en espera: `BACKLOG.md` cuando `02_TASKS.md` llega al tope | Aceptada |
 
 ---
 
@@ -1258,3 +1259,29 @@ ADR-006 sigue vigente en lo demás: el híbrido tiene su propio `tool` y sus ite
 - Quien invocaba a un agente que salió por nombre ahora lo hace en la conversación principal; `/bug-fix` ya no delega.
 - Las instalaciones existentes conservan los archivos viejos: el instalador global los marca para borrar, y en los proyectos hay que borrarlos a mano o con `remove-project-kit.mjs`.
 - Actualiza ADR-027 en el número de agentes y en la delegación de `/bug-fix`.
+
+## ADR-046 — Tareas en espera: `BACKLOG.md` cuando `02_TASKS.md` llega al tope
+
+**Fecha:** 2026-12-11
+**Estado:** Aceptada
+
+**Contexto:** El tope de 10 tareas abiertas (ADR-035) obligaba a cerrar o descartar una antes de sumar otra. Los proyectos grandes lo esquivaron de dos formas: subieron el tope (makeOLatamAds, 40) o guardaron las pendientes en secciones extra del mismo archivo (flowHub, 28 tareas en espera, unos 4.000 tokens que cada sesión leía sin usar). Cada IA resolvía distinto.
+
+**Decisión:**
+
+- El tope sigue en 10 por defecto, y el `AGENTS.md` del proyecto puede cambiarlo.
+- Pasado el tope, la tarea nueva va en espera a `docs/BACKLOG.md` (opcional, se crea la primera vez), una línea por tarea, con su ID y sin detalle.
+- `BACKLOG.md` no se lee al empezar la sesión ni al cerrar una tarea: solo con menos de 3 abiertas o si el usuario pide qué sigue. Ahí sube la primera que no esté bloqueada y se le escribe el detalle.
+- Va en el núcleo (§ 5), la plantilla de `02_TASKS.md`, una plantilla nueva de `BACKLOG.md`, `/new-feature` y el `AGENTS.md` de los proyectos.
+
+**Alternativas consideradas:**
+
+- **Subir el tope:** más simple, pero cada sesión paga la lectura de todo lo pendiente.
+- **Issues de GitHub:** no dependen del repo, pero no todas las IA tienen acceso y salen del proyecto.
+- **Subir una tarea en cada cierre:** obliga a leer el backlog cada vez que se cierra algo y se come el ahorro.
+
+**Consecuencias:**
+
+- Nada se descarta por falta de lugar: lo que no entra espera.
+- Hay que reinstalar los globales para que el núcleo nuevo llegue a cada herramienta.
+- makeOLatamAds (40) y flowHub (30) ya aplican la regla con su propio tope.

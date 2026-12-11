@@ -40,7 +40,9 @@ plantilla del kit):
 
 Agregar la tarea nueva en `## Abiertas`, en 2–3 líneas, con ID correlativo y el
 requisito de `01_PRD.md` que cubre (si no hay requisito, decir por qué). Si ya
-hay 10 abiertas, avisar al usuario antes de sumar otra.
+está en el tope (10, o el que fije el `AGENTS.md`), la tarea nueva va en espera a
+`docs/BACKLOG.md`, una línea con su ID y sin detalle, y se le avisa al usuario.
+Si es más urgente que alguna abierta, preguntar cuál pasa a espera.
 
 ```
 - [ ] **T-07 — [nombre de la tarea]** · `RF-03`

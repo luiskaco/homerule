@@ -94,7 +94,7 @@ Esta regla manda sobre cualquier estilo que pida ejecutar sin frenar, pero solo 
 | Archivo | Propósito |
 |---------|-----------|
 | `01_PRD.md` | Requisitos — `RF-xx`/`RNF-xx` con criterios de aceptación |
-| `02_TASKS.md` | Solo lo abierto, como mucho 10, y dónde quedó el trabajo — lo primero que lee quien retoma el proyecto |
+| `02_TASKS.md` | Solo lo abierto, como mucho 10 (el `AGENTS.md` puede cambiar el tope), y dónde quedó el trabajo — lo primero que lee quien retoma el proyecto |
 | `03_DECISIONS.md` | ADR, con un índice de una línea por decisión al principio |
 | `04_CHANGELOG.md` | Una línea por cambio, lo nuevo arriba |
 | `ARCHITECTURE.md` | Opcional — componentes, APIs, integraciones, variables de entorno e infraestructura |
@@ -102,6 +102,7 @@ Esta regla manda sobre cualquier estilo que pida ejecutar sin frenar, pero solo 
 | `TESTING.md` | Opcional — cómo correr los tests y qué requisito cubre cada uno |
 | `RUNBOOK.md` | Opcional — deploy, vuelta atrás, monitoreo e incidentes; a más tardar en el primer deploy |
 | `CONTEXT.md` | Opcional — glosario del dominio, desde 3 términos |
+| `BACKLOG.md` | Opcional — tareas en espera cuando `02_TASKS.md` llega al tope, una línea cada una. No se lee al empezar la sesión ni al cerrar una tarea: solo con menos de 3 abiertas o si el usuario pide qué sigue |
 
 Los 4 numerados van siempre; los opcionales se crean cuando el proyecto los pide. Cada dato va en un solo lugar: al cerrar una tarea, se borra de `02_TASKS.md` y deja una línea en `04_CHANGELOG.md`; el detalle técnico va en el commit.
 

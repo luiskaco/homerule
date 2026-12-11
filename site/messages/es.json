@@ -137,6 +137,7 @@
     "descriptions": {
       "01_PRD": "Requisitos del producto — cada uno con ID (RF-01), prioridad y criterios de aceptación verificables.",
       "02_TASKS": "Solo lo abierto, como mucho 10 tareas, y dónde quedó el trabajo, para que cualquiera (o cualquier IA) retome.",
+      "BACKLOG": "Opcional — tareas en espera cuando 02_TASKS llega al tope. No se lee al empezar la sesión.",
       "03_DECISIONS": "ADRs con un índice de una línea por decisión: la IA lee el índice y abre solo la que necesita.",
       "04_CHANGELOG": "Una línea por cambio, lo nuevo arriba. Se archiva por año.",
       "ARCHITECTURE": "Opcional — componentes, APIs, integraciones, variables de entorno e infraestructura.",
