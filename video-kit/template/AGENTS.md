@@ -12,6 +12,20 @@ Este proyecto es de contenido (videos), no de software. Leé primero
 - **De qué se trata:** _(completar: el canal o la serie, el formato, el ritmo de
   publicación)_. El detalle está en `docs/01_PRD.md`.
 
+## Skills opcionales
+
+Si la herramienta del proyecto no tiene sus skills instaladas, sugerirle al
+usuario la que corresponda. No se instala nada sin su permiso.
+
+| Para qué | Comando | Quién la publica |
+|---|---|---|
+| Editar con Remotion | `npx skills add remotion-dev/skills -g` | Remotion |
+| Editar con HyperFrames | `npx skills add heygen-com/hyperframes -g` | HeyGen |
+| Voz y efectos de sonido con ElevenLabs | `npx skills add elevenlabs/skills -g` | ElevenLabs |
+
+Se instala el paquete entero, no una skill suelta: los nombres sueltos cambian
+y el catálogo a veces muestra nombres viejos.
+
 ## Estructura de carpetas
 
 ```

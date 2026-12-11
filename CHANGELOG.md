@@ -6,6 +6,7 @@ Registro de cambios relevantes del proyecto **AI Rules Hub / makeRuleIA**, tanto
 
 ### Cambios
 
+- **Kit de video: skills opcionales** (ADR-043): el `AGENTS.md` de la plantilla sugiere los paquetes oficiales de Remotion, HyperFrames y ElevenLabs cuando faltan, sin instalar nada sin permiso.
 - **Kit de video alineado con HyperFrames y Remotion** (ADR-043): lo generado para un video va directo a `montaje/assets/` (HyperFrames) o `montaje/public/` (Remotion), sin copia en `material/`, que queda para edición a mano. La tabla "Dónde va cada cosa" trae las dos herramientas lado a lado.
 - **Kit de video: un montaje por video** (ADR-043): el proyecto de montaje va en `videos/NN-tema/montaje/` y `herramientas/` queda para lo compartido. La plantilla de `AGENTS.md` suma la tabla "Dónde va cada cosa" y una revisión antes de cerrar cada video, para que nada quede fuera de lugar.
 - **Kit de video** (ADR-043): `video-kit/` trae la plantilla de un proyecto de video (`AGENTS.md` con el paso a paso de cada video, la estructura y las reglas, docs cortos y carpetas base) y `node scripts/new-video-project.mjs <carpeta>` la copia sin pisar nada. Los personajes van en `recursos/personajes/`. No fija herramienta de montaje y es solo del repo.
