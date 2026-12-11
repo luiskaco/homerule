@@ -6,6 +6,8 @@ Registro de cambios relevantes del proyecto **AI Rules Hub / makeRuleIA**, tanto
 
 ### Cambios
 
+- **El instalador global conserva lo propio de cada PC:** en `CLAUDE.md`, `GEMINI.md` y el `AGENTS.md` de Codex, todo lo que va desde un título `## Local (solo esta máquina)` hasta el final se mantiene al reinstalar. Antes, reinstalar borraba la sección de Herdr.
+- **Menos subagentes** (ADR-045): Claude Code pasa de 8 a 4 por defecto y Antigravity de 5 a 3. `ui-reviewer` se fusiona en `code-reviewer`, que revisa la interfaz solo si el diff la toca. Planificar, depurar y escribir tests vuelven a la conversación principal (salen `planner`, `debugger` y `test-writer`), y en Antigravity salen `backend` y `frontend`. Menos arranques en frío y menos descripciones cargadas en cada turno.
 - **`GEMINI.md` se genera desde `CORE.md`** (ADR-044, T-15): el núcleo de Antigravity deja de mantenerse a mano. Lo propio de Antigravity son 6 puntos escritos en el generador y el resto sale de `CORE.md`. `node scripts/sync-gemini-core.mjs` lo regenera y `--check` falla si queda atrás. Se borra `check-core-parity.py`. El contenido sale idéntico al de antes, así que el kit de Antigravity no cambia.
 - **Kit de video: skills opcionales** (ADR-043): el `AGENTS.md` de la plantilla sugiere los paquetes oficiales de Remotion, HyperFrames y ElevenLabs cuando faltan, sin instalar nada sin permiso.
 - **Kit de video alineado con HyperFrames y Remotion** (ADR-043): lo generado para un video va directo a `montaje/assets/` (HyperFrames) o `montaje/public/` (Remotion), sin copia en `material/`, que queda para edición a mano. La tabla "Dónde va cada cosa" trae las dos herramientas lado a lado.

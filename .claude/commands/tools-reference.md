@@ -70,18 +70,13 @@ Cada proyecto trae solo las de su preset; el resto se agrega a medida.
 
 ### Subagentes
 
-Corren en su propio contexto y cuestan tokens: usarlos para tareas grandes, no para cambios chicos.
+Corren en su propio contexto y cuestan tokens: usarlos para tareas grandes, no para cambios chicos. Planificar, depurar y escribir tests se hacen en la conversación principal, que ya tiene el contexto.
 
 | Para qué | Claude Code | Antigravity |
 |----------|-------------|-------------|
-| Planificar tareas grandes | `planner` | — |
-| Revisar un diff | `code-reviewer` | `auditor` |
-| Revisar interfaz | `ui-reviewer` | `auditor` |
+| Revisar un diff (incluida la interfaz) | `code-reviewer` | `auditor` |
 | Auditar seguridad | `security-auditor` | `security` |
 | Revisar migraciones | `db-migration-reviewer` | — |
-| Encontrar la causa de un bug | `debugger` | — |
-| Escribir tests | `test-writer` | — |
-| Implementar en paralelo | — | `backend`, `frontend` |
 | Investigar en internet | `web-researcher` | `web-researcher` |
 | Servidores por SSH (opcionales) | `server-inspector`, `server-operator` | `server-inspector`, `server-operator` |
 

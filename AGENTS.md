@@ -25,8 +25,8 @@ auto-revisión) viven en el núcleo de cada tool y no se duplican acá:
 | `.gemini/GEMINI.md` | Núcleo Always On del kit de Antigravity. **Derivado** de `core/CORE.md`: no se edita a mano (ADR-044) |
 | `.agents/rules/` | Las 9 rules técnicas — fuente única para ambos tools |
 | `.agents/skills/` | Skills del kit — se copian tal cual a los dos tools. Incluye los 7 workflows (skills con `metadata: kind: workflow`, ADR-020): Claude los recibe como `.claude/commands/` |
-| `.agents/agents/` | 7 subagentes de Antigravity (fuente e instalación local) |
-| `.claude/agents/` | 10 subagentes de Claude Code (fuente e instalación local), 8 por defecto (ADR-027); `server-inspector` y `server-operator` van solo en el ZIP, no en el plugin (ADR-026) |
+| `.agents/agents/` | 5 subagentes de Antigravity (fuente e instalación local) |
+| `.claude/agents/` | 6 subagentes de Claude Code (fuente e instalación local), 4 por defecto (ADR-027, ADR-045); `server-inspector` y `server-operator` van solo en el ZIP, no en el plugin (ADR-026) |
 | `.claude/hooks/` | `personal-data-guard.mjs` es un hook global que se instala a mano por equipo y no viaja en ningún kit (ADR-034). El resto son hooks de los subagentes: `readonly-bash.mjs` impone el solo lectura en los revisores (ADR-021), `web-guard.mjs` revisa lo que `web-researcher` manda a internet (ADR-022) y `ssh-guard.mjs` controla los agentes de servidores (ADR-026). `shell-parse.mjs` es el parser que comparten `readonly-bash` y `ssh-guard`. Viajan en el ZIP con cada agente que los usa, junto con lo que importan |
 | `git-hooks/` | Freno de secretos al commitear (ADR-041): `pre-commit` corre `secret-scan.mjs`; el resto de los hooks son puentes a los del repo. Se activa por equipo con `core.hooksPath` global y no viaja en ningún kit |
 | `docs-templates/` | Plantillas `/docs` que se empaquetan en los kits |

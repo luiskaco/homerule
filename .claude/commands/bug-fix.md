@@ -21,9 +21,9 @@ Al ejecutar este workflow, seguir estos pasos ANTES de escribir código:
 
 **No escribir código hasta tener la causa raíz clara.**
 
-En Claude Code, delegar este paso en el subagente `debugger`: lee logs y
-trazas en su propio contexto y devuelve la causa raíz, la evidencia y el test
-que reproduce el bug. Pasarle el síntoma y cómo reproducirlo.
+Buscar la causa en la misma conversación, que ya sabe qué se hizo: leer los
+logs y las trazas, reproducir el bug y escribir el test que lo demuestra antes
+de tocar el código.
 
 ### 2. Evaluar impacto
 
