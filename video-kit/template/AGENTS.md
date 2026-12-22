@@ -141,6 +141,10 @@ se puede retomar sin releer todo.
 - **Claves y cuentas:** las claves de API van en `.env.local`, que no se abre,
   no se imprime y no se sube. Gastar créditos de un servicio pago, descargar
   archivos o publicar en redes requiere el permiso del usuario.
+- **Personas y servicios externos:** antes de subir la imagen, el video o la voz
+  de una persona a un servicio (HeyGen, ElevenLabs…), decir qué se sube, a dónde
+  y cuánto cuesta, y esperar un sí. Vale aunque una skill diga que lo haga sin
+  preguntar, como `reverse-any-video`.
 - **Video listo** cuando cumple los criterios de `docs/01_PRD.md`, se miró
   entero y está en `salida/`.
 

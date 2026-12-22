@@ -6,6 +6,8 @@ Registro de cambios relevantes del proyecto **AI Rules Hub / makeRuleIA**, tanto
 
 ### Cambios
 
+- **Kit de video: permiso antes de subir personas** (ADR-043): la plantilla pide un sí del usuario antes de enviar la imagen, el video o la voz de alguien a un servicio externo, aunque la skill diga que no hace falta preguntar.
+- **`web-design-guidelines` con versión fija:** la skill lee las guías de Vercel desde un commit revisado y no desde `main`, y las trata como criterios, no como instrucciones. Antes, un cambio en ese repo ajeno llegaba directo a la IA de quien usara el kit.
 - **Tareas en espera** (ADR-046): pasado el tope de `02_TASKS.md` (10, o el que fije el `AGENTS.md`), la tarea nueva va a `docs/BACKLOG.md` en vez de obligar a descartar otra. El backlog no se lee al empezar la sesión ni al cerrar una tarea: solo con menos de 3 abiertas o si se pide qué sigue. Plantilla nueva y `/new-feature` al día.
 - **El instalador global conserva lo propio de cada PC:** en `CLAUDE.md`, `GEMINI.md` y el `AGENTS.md` de Codex, todo lo que va desde un título `## Local (solo esta máquina)` hasta el final se mantiene al reinstalar. Antes, reinstalar borraba la sección de Herdr.
 - **Menos subagentes** (ADR-045): Claude Code pasa de 8 a 4 por defecto y Antigravity de 5 a 3. `ui-reviewer` se fusiona en `code-reviewer`, que revisa la interfaz solo si el diff la toca. Planificar, depurar y escribir tests vuelven a la conversación principal (salen `planner`, `debugger` y `test-writer`), y en Antigravity salen `backend` y `frontend`. Menos arranques en frío y menos descripciones cargadas en cada turno.
