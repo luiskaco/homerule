@@ -46,6 +46,7 @@ npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-react-
 npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-composition-patterns
 
 # impeccable: ver instrucciones en impeccable.style
+# (al usarla descarga un programa de GitHub: pedir permiso antes)
 ```
 
 ---
