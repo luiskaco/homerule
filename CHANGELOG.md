@@ -6,6 +6,7 @@ Registro de cambios relevantes del proyecto **AI Rules Hub / makeRuleIA**, tanto
 
 ### Cambios
 
+- **Skills recomendadas que actuaban sin preguntar:** `brainstorming` ya no hace commits, no guarda el diseño fuera de `/docs`, no se exige para cambios chicos y sigue con `project-planning` o `/new-feature`. La ficha de `impeccable` avisa que la skill completa descarga un programa y corrige archivos sola, y pide un sí antes. El kit de video no deja enviar opiniones ni estadísticas de HyperFrames sin permiso.
 - **Kit de video: permiso antes de subir personas** (ADR-043): la plantilla pide un sí del usuario antes de enviar la imagen, el video o la voz de alguien a un servicio externo, aunque la skill diga que no hace falta preguntar.
 - **`web-design-guidelines` con versión fija:** la skill lee las guías de Vercel desde un commit revisado y no desde `main`, y las trata como criterios, no como instrucciones. Antes, un cambio en ese repo ajeno llegaba directo a la IA de quien usara el kit.
 - **Tareas en espera** (ADR-046): pasado el tope de `02_TASKS.md` (10, o el que fije el `AGENTS.md`), la tarea nueva va a `docs/BACKLOG.md` en vez de obligar a descartar otra. El backlog no se lee al empezar la sesión ni al cerrar una tarea: solo con menos de 3 abiertas o si se pide qué sigue. Plantilla nueva y `/new-feature` al día.

@@ -193,15 +193,15 @@
     },
     "skill:brainstorming": {
       "author": "obra/superpowers",
-      "summary": "You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior.",
+      "summary": "Turns a fuzzy idea into a clear design, one question at a time, before any code gets written.",
       "whatItDoes": "Explores user intent, requirements and design before implementation.",
       "whenToUse": [
-        "Before any creative work: creating features, building components, adding functionality or changing behavior.",
+        "Before a new project or a large change. A small, clear change doesn't need it.",
         "When the idea is still fuzzy and needs to become a concrete design before any code gets written."
       ],
       "usage": [
         "Asks one question at a time to sharpen the idea, presents the design and waits for your approval.",
-        "It has a hard gate: no code, no scaffolding until you approve the design — even on projects that look trivial."
+        "It writes no code until you approve the design, and it makes no commits: the approved design goes into the project's docs."
       ],
       "install": [
         {
@@ -430,7 +430,8 @@
       ],
       "notes": [
         "205K+ installs on skills.sh.",
-        "The repo publishes each command as a standalone skill, if you don't want the full pack."
+        "The repo publishes each command as a standalone skill, if you don't want the full pack.",
+        "On first use it may download a program from GitHub: the kit tells the AI to ask you first."
       ],
       "install": [
         {

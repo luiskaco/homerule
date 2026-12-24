@@ -75,7 +75,9 @@ Editar siempre la fuente, nunca un derivado.
   - La tabla de tokens de `README.md` y `README.es.md` ← `python scripts/update-token-table.py`.
 - **Skills de terceros vendorizadas** (en `.agents/skills/` y `.claude/skills/`):
   no editarlas — se actualizan reinstalando (ver `skills-lock.json` y README
-  § Skills de diseño de terceros).
+  § Skills de diseño de terceros). Excepción: `brainstorming` y
+  `web-design-guidelines` están adaptadas para que la IA no actúe sin permiso;
+  reinstalarlas del origen borra esa adaptación.
 
 ## CORE → GEMINI
 

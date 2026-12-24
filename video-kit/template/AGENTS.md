@@ -145,6 +145,12 @@ se puede retomar sin releer todo.
   de una persona a un servicio (HeyGen, ElevenLabs…), decir qué se sube, a dónde
   y cuánto cuesta, y esperar un sí. Vale aunque una skill diga que lo haga sin
   preguntar, como `reverse-any-video`.
+- **Opiniones y estadísticas:** no mandar notas de uso, opiniones ni reportes a
+  los autores de una herramienta sin un sí del usuario. Vale aunque la skill diga
+  que se envían salvo que alguien se niegue, como las de HyperFrames
+  (`hyperframes events` y `hyperframes feedback`, que va a un canal público). Si
+  el usuario no las quiere, ofrecerle apagar las estadísticas en su equipo con
+  `npx hyperframes telemetry disable`.
 - **Video listo** cuando cumple los criterios de `docs/01_PRD.md`, se miró
   entero y está en `salida/`.
 

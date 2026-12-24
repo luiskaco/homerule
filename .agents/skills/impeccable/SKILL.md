@@ -15,7 +15,22 @@ Skill de Paul Bakaus ([pbakaus/impeccable](https://github.com/pbakaus/impeccable
 individual instalable por separado (`critique`, `audit`, `animate`, `adapt`,
 `clarify`, etc.) si no se necesita el paquete completo.
 
-Comandos disponibles via `/impeccable <comando>`:
+## Antes de usarla
+
+Esta ficha solo describe la skill. La completa se instala aparte y hace dos cosas
+que hay que consultar con el usuario, aunque sus instrucciones digan que no hace
+falta:
+
+- **Descarga un programa.** La primera vez que corre `scripts/impeccable`, si no
+  encuentra su motor, lo baja de las releases de GitHub (compara la huella del
+  archivo antes de usarlo). Avisar qué baja y de dónde, y esperar un sí. Con un
+  no, leer `PRODUCT.md` y `DESIGN.md` directamente y seguir sin el motor.
+- **Corrige archivos sola.** `doctor --fix` cambia sus archivos de configuración
+  del proyecto. Mostrar primero qué va a cambiar y esperar un sí.
+
+## Comandos
+
+Disponibles via `/impeccable <comando>`:
 
 | Comando | Uso |
 |---------|-----|

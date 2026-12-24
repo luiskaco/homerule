@@ -193,15 +193,15 @@
     },
     "skill:brainstorming": {
       "author": "obra/superpowers",
-      "summary": "You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior.",
-      "whatItDoes": "Explores user intent, requirements and design before implementation.",
+      "summary": "Convierte una idea difusa en un diseño claro, con preguntas de a una, antes de escribir código.",
+      "whatItDoes": "Explora la intención, los requisitos y el diseño antes de implementar.",
       "whenToUse": [
-        "Antes de cualquier trabajo creativo: crear features, construir componentes, agregar funcionalidad o cambiar comportamiento.",
+        "Antes de un proyecto nuevo o un cambio grande. Un cambio chico y claro no la necesita.",
         "Cuando la idea todavía es difusa y hace falta convertirla en un diseño concreto antes de escribir código."
       ],
       "usage": [
         "Hace preguntas de a una para refinar la idea, presenta el diseño y espera tu aprobación.",
-        "Tiene un hard gate: no escribe código ni scaffolding hasta que apruebes el diseño — incluso en proyectos que parecen triviales."
+        "No escribe código hasta que apruebes el diseño, y no hace commits: el diseño aprobado pasa a los documentos del proyecto."
       ],
       "install": [
         {
@@ -430,7 +430,8 @@
       ],
       "notes": [
         "205K+ instalaciones en skills.sh.",
-        "El repo publica cada comando como skill individual, si no querés el paquete completo."
+        "El repo publica cada comando como skill individual, si no querés el paquete completo.",
+        "Al usarla por primera vez puede descargar un programa desde GitHub: la ficha del kit le indica a la IA pedirte permiso antes."
       ],
       "install": [
         {
