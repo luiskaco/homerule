@@ -3,10 +3,13 @@
     "metaTitle": "Homerule Video | Kit para editar videos con tu IA",
     "metaDescription": "Una carpeta lista para trabajar tus videos con IA: reglas, documentos y 7 pasos, de la idea a la publicación. Gratis y sin cuenta.",
     "skip": "Saltar al contenido",
-    "languageLabel": "Idioma",
     "footerLine": "La IA hace el trabajo. Vos decidís qué sale.",
     "homerule": "Homerule, el kit para programar",
     "source": "Código en GitHub"
+  },
+  "NotFound": {
+    "title": "Esta página no existe.",
+    "home": "Ir al inicio"
   },
   "Hero": {
     "title": "Cada video, ordenado desde la idea.",

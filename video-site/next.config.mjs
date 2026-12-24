@@ -5,6 +5,10 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // El sitio salió con /es y /en: esas direcciones ya se pueden haber compartido.
+  async redirects() {
+    return [{ source: "/:locale(es|en)", destination: "/", permanent: false }];
+  },
   async headers() {
     return [
       {

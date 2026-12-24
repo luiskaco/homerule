@@ -105,7 +105,8 @@ export default async function LocaleLayout(
               </div>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
                 <a
-                  href={`https://homerule-video.vercel.app/${locale}`}
+                  href="https://homerule-video.vercel.app"
+                  hrefLang="es"
                   className="inline-flex items-center gap-1.5 font-semibold text-violet-400 hover:text-violet-300 transition-colors"
                 >
                   {t("footerVideo")}
