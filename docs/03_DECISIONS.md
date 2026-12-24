@@ -49,10 +49,11 @@
 | ADR-040 | Primera vista en inglés: el sitio abre en inglés y el README principal es en inglés | Aceptada |
 | ADR-041 | Freno de secretos al commitear: hook de git global para cualquier IA | Aceptada |
 | ADR-042 | Stack Chooser dentro del sitio, como una página más del menú | Aceptada |
-| ADR-043 | Kit de video: plantilla por proyecto, solo en el repo | Aceptada |
+| ADR-043 | Kit de video: plantilla por proyecto, solo en el repo | En parte sustituida por ADR-047 |
 | ADR-044 | `GEMINI.md` se genera desde `CORE.md`: fin de la paridad manual | Aceptada |
 | ADR-045 | Menos subagentes: se divide por contexto, no por tipo de problema | Aceptada |
 | ADR-046 | Tareas en espera: `BACKLOG.md` cuando `02_TASKS.md` llega al tope | Aceptada |
+| ADR-047 | El kit de video tiene su propio sitio público, en este mismo repo | Aceptada |
 
 ---
 
@@ -1175,7 +1176,7 @@ ADR-006 sigue vigente en lo demás: el híbrido tiene su propio `tool` y sus ite
 
 ## ADR-043 — Kit de video: plantilla por proyecto, solo en el repo
 
-**Estado:** Aceptada (2026-12-06).
+**Estado:** Aceptada (2026-12-06). ADR-047 sustituye "uso personal, sin página en el sitio"; el resto sigue vigente.
 
 **Contexto:** El autor edita videos con IA y cada canal nuevo lo arma copiando a mano el `AGENTS.md`, los docs y las carpetas del anterior (`serie/`, `_archivo/`, una carpeta por video). Hace falta una base de trabajo para proyectos de video, distinta del kit de software.
 
@@ -1285,3 +1286,31 @@ ADR-006 sigue vigente en lo demás: el híbrido tiene su propio `tool` y sus ite
 - Nada se descarta por falta de lugar: lo que no entra espera.
 - Hay que reinstalar los globales para que el núcleo nuevo llegue a cada herramienta.
 - makeOLatamAds (40) y flowHub (30) ya aplican la regla con su propio tope.
+
+## ADR-047 — El kit de video tiene su propio sitio público, en este mismo repo
+
+**Fecha:** 2026-12-24
+**Estado:** Aceptada
+
+**Contexto:** ADR-043 dejó el kit de video para uso personal, sin página. En la práctica quedó huérfano: vive en el repo, pero no se ve desde ningún lado y solo se copia con un comando. Ahora se quiere compartir con el mismo fin que Homerule: que cualquiera lo descargue y lo use con su IA.
+
+**Decisión:**
+
+- Un sitio nuevo en `video-site/`, publicado como segundo proyecto de Vercel conectado a este repo.
+- `video-kit/template/` sigue siendo la única fuente: la usan el sitio y `scripts/new-video-project.mjs`.
+- El kit se descarga entero, sin elegir archivos: es chico y las carpetas dependen unas de otras.
+- Abre en español, al revés que Homerule (ADR-040), porque los archivos que se descargan están en español. Tiene versión en inglés.
+- Sigue sin entrar en el kit global, el manifest de `site/` ni el plugin.
+- Nombre provisorio: "Homerule Video".
+
+**Alternativas consideradas:**
+
+- **Una página dentro de Homerule:** menos trabajo y un solo sitio, pero mezcla dos públicos. Quien edita videos no busca reglas de programación.
+- **Otro repo:** separación total, pero hay que copiar el kit o moverlo, y mantener dos lugares.
+- **Compartir el repo de GitHub y nada más:** sin costo, pero pide saber usar git.
+
+**Consecuencias:**
+
+- Un segundo sitio para mantener y actualizar.
+- La plantilla pasa a leerla gente que no conoce al autor: se repasa antes de publicar y no puede llevar datos personales.
+- Cada push puede armar los dos sitios; se configura para que arme solo el que cambió.

@@ -3,6 +3,21 @@
 Este proyecto es de contenido (videos), no de software. Leé primero
 `docs/02_TASKS.md`: dice dónde quedó el trabajo.
 
+## La primera vez
+
+Si `docs/01_PRD.md` todavía está sin completar, el proyecto recién empieza:
+
+1. Preguntarle al usuario lo que falta, de a pocas preguntas: de qué trata el
+   canal o la serie, para quién, dónde se publica, duración, formato de pantalla,
+   estilo y con qué herramienta se edita. Si no sabe cuál elegir, explicarle las
+   opciones en simple y recomendar una.
+2. Con eso, completar `docs/01_PRD.md`, la herramienta en
+   `docs/03_DECISIONS.md` y las partes _(completar)_ de este archivo.
+3. Mostrarle cómo quedó. No se crea ningún video ni se instala nada hasta que lo
+   apruebe.
+
+Al usuario se le habla en su idioma y sin dar por sabido nada técnico.
+
 ## Cómo es este proyecto
 
 - **Stack y código:** no aplica salvo el montaje. No hay frontend, backend ni
@@ -15,7 +30,8 @@ Este proyecto es de contenido (videos), no de software. Leé primero
 ## Skills opcionales
 
 Si la herramienta del proyecto no tiene sus skills instaladas, sugerirle al
-usuario la que corresponda. No se instala nada sin su permiso.
+usuario la que corresponda y avisarle si puede tener costo. No se instala nada
+sin su permiso. Los comandos necesitan Node.js instalado.
 
 | Para qué | Comando | Quién la publica |
 |---|---|---|
@@ -95,7 +111,7 @@ Para los dos:
 Cada video sigue estos pasos, en orden. Un paso no empieza hasta que el
 anterior quedó hecho. Si el usuario pide saltear uno, se saltea y se anota.
 
-1. **Idea.** Qué tema o palabra y con qué personaje. Se abre una tarea en
+1. **Idea.** Qué tema y, si el canal tiene personajes, con cuál. Se abre una tarea en
    `docs/02_TASKS.md` y se crea `videos/NN-tema/` con el número siguiente.
 2. **Guion** (si el video lleva voz o texto). Se escribe en
    `videos/NN-tema/guion.md` respetando el formato de `docs/01_PRD.md`. El
@@ -131,8 +147,8 @@ se puede retomar sin releer todo.
 - **No se borra, se archiva.** Lo descartado o reemplazado va al `_archivo/`
   del video (o al de la raíz si es de todo el proyecto). Borrar de verdad, solo
   si el usuario lo pide.
-- **Nombres:** carpetas y archivos en `kebab-case`, sin espacios ni tildes. El
-  número del video (`NN`) sigue corriendo y no se reusa.
+- **Nombres:** carpetas y archivos en minúsculas y con guiones, sin espacios ni
+  tildes (`mi-primer-video`). El número del video (`NN`) sigue corriendo y no se reusa.
 - **Personajes fieles a su modelo:** si hay `recursos/personajes/`, todo lo que
   se genere se compara con la imagen modelo (trazo, proporciones, colores,
   accesorios). Si no coincide, se regenera; no se acepta "parecido".

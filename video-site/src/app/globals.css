@@ -1,0 +1,214 @@
+/* Hallmark · macrostructure: Narrative Workflow · genre: editorial · tone: utilitarian · anchor hue: 145
+ * theme: custom (vibe: "mesa de edición, verde chroma") · paper oklch(96.5% 0.006 150) · accent oklch(80% 0.21 145)
+ * type: Barlow Condensed + Barlow + IBM Plex Mono · axes: light / display-condensed / chromatic-green
+ * nav: N9 · footer: Ft5 · enrichment: diagrama de línea de tiempo (CSS)
+ */
+@import "tailwindcss";
+
+@theme {
+  --color-paper: oklch(96.5% 0.006 150);
+  --color-sunken: oklch(92% 0.009 150);
+  --color-ink: oklch(21% 0.016 155);
+  --color-ink-soft: oklch(39% 0.016 155);
+  --color-rule: oklch(83% 0.012 150);
+  --color-rule-strong: oklch(56% 0.016 150);
+  --color-chroma: oklch(80% 0.21 145);
+  --color-chroma-hover: oklch(75% 0.2 145);
+  --color-chroma-press: oklch(70% 0.19 145);
+  --color-leaf: oklch(41% 0.12 148);
+  --color-danger: oklch(46% 0.17 28);
+
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-barlow), sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --text-hero: clamp(2.75rem, 1.4rem + 5.6vw, 5.75rem);
+  --text-hero--line-height: 0.95;
+  --text-section: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  --text-section--line-height: 1;
+
+  --radius-clip: 4px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-leaf);
+    outline-offset: 3px;
+  }
+
+  [id] {
+    scroll-margin-top: 1.5rem;
+  }
+
+  ::selection {
+    background: var(--color-chroma);
+    color: var(--color-ink);
+  }
+}
+
+@utility page-gutter {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 78rem;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility text-link {
+  color: var(--color-leaf);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/*
+ * Línea de tiempo del inicio: dos pistas, como en un editor de video. Arriba lo
+ * que hace el usuario, abajo lo que hace su IA. En pantallas chicas la misma
+ * lista se lee de arriba hacia abajo, con las dos pistas como columnas.
+ */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.timeline__step {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.timeline__name {
+  grid-column: 1 / -1;
+}
+
+.timeline__clip {
+  border-radius: var(--radius-clip);
+  padding: 0.5rem 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25;
+  hyphens: auto;
+}
+
+.timeline__clip--you {
+  background: var(--color-chroma);
+}
+
+.timeline__clip--ai {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.timeline__gap {
+  align-self: center;
+  height: 1px;
+  background: var(--color-rule-strong);
+}
+
+.timeline__playhead {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .timeline {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    column-gap: 0.25rem;
+    row-gap: 0.375rem;
+  }
+
+  .timeline__step {
+    grid-row: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+  }
+
+  .timeline__name {
+    border-inline-start: 1px solid var(--color-rule-strong);
+    padding: 0 0 0.75rem 0.5rem;
+  }
+
+  .timeline__clip {
+    min-height: 4.75rem;
+  }
+
+  /* Un único movimiento en la página: el cabezal recorre los pasos una vez. */
+  .timeline__playhead {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-inline-start: 2px solid var(--color-leaf);
+    opacity: 0;
+    animation: playhead 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.4s 1;
+  }
+}
+
+@keyframes playhead {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .timeline__playhead {
+    animation: none;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}

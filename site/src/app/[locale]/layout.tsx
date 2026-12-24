@@ -103,7 +103,14 @@ export default async function LocaleLayout(
                 <span className="flex h-2 w-2 rounded-full bg-emerald-400"></span>
                 <span className="font-medium text-slate-300">{t("footerTagline")}</span>
               </div>
-              <div className="flex items-center gap-6 text-xs">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
+                <a
+                  href={`https://homerule-video.vercel.app/${locale}`}
+                  className="inline-flex items-center gap-1.5 font-semibold text-violet-400 hover:text-violet-300 transition-colors"
+                >
+                  {t("footerVideo")}
+                </a>
+                <span className="text-slate-700">•</span>
                 <a
                   href="https://www.skills.sh/"
                   target="_blank"
