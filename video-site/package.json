@@ -1,0 +1,36 @@
+{
+  "name": "homerule-video",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "generate-kit": "node scripts/generate-kit.mjs",
+    "predev": "npm run generate-kit && node scripts/check-messages.mjs",
+    "prebuild": "npm run generate-kit && node scripts/check-messages.mjs",
+    "pretest": "npm run generate-kit && node scripts/check-messages.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "next": "^16.4.6",
+    "next-intl": "^4.14.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.31",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  },
+  "overrides": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0"
+  }
+}

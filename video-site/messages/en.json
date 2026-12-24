@@ -1,0 +1,141 @@
+{
+  "Layout": {
+    "metaTitle": "Homerule Video | A kit for editing videos with your AI",
+    "metaDescription": "A ready-made folder for making videos with AI: rules, documents and 7 steps, from idea to publishing. Free, no account.",
+    "skip": "Skip to content",
+    "languageLabel": "Language",
+    "footerLine": "Your AI does the work. You decide what ships.",
+    "homerule": "Homerule, the kit for coding",
+    "source": "Source on GitHub"
+  },
+  "Hero": {
+    "title": "Every video, in order from the first idea.",
+    "lead": "Homerule Video is a folder you open with your AI. It holds the rules, the documents and the 7 steps that take a video from idea to publishing without losing files or versions.",
+    "seeContents": "See what's inside",
+    "note": "Free, no account. {files} files and {folders} folders. The files are in Spanish; your AI can still talk to you in English."
+  },
+  "Download": {
+    "button": "Download the kit",
+    "working": "Preparing…",
+    "done": "Done: look for {file} in your downloads.",
+    "next": "See how to start",
+    "error": "The file could not be built. Check your connection and try again."
+  },
+  "Timeline": {
+    "title": "Who does what at each step",
+    "you": "You",
+    "ai": "Your AI"
+  },
+  "Steps": {
+    "title": "The 7 steps of a video",
+    "lead": "A step does not start until the previous one is done. If you stop halfway, your AI reads where things stand and picks up from there.",
+    "savedIn": "Saved in",
+    "items": {
+      "idea": {
+        "name": "Idea",
+        "you": "Pick the topic",
+        "ai": "Opens the task and the folder",
+        "detail": "Each video has its own numbered folder. Files from one video never mix with another's."
+      },
+      "script": {
+        "name": "Script",
+        "you": "Approve it",
+        "ai": "Writes it",
+        "detail": "Only if the video has voice or text. Nothing else is generated until you approve."
+      },
+      "material": {
+        "name": "Material",
+        "you": "",
+        "ai": "Gathers or generates what's missing",
+        "detail": "Images, clips, voice and sounds. Anything you already used in another video is reused, not generated again."
+      },
+      "editing": {
+        "name": "Editing",
+        "you": "",
+        "ai": "Builds the video",
+        "detail": "With the tool you choose. If you prefer your usual editor, you do this part yourself."
+      },
+      "review": {
+        "name": "Review",
+        "you": "Watch it all and approve",
+        "ai": "Fixes what fails",
+        "detail": "It is checked against the format you set at the start: length, style and structure."
+      },
+      "output": {
+        "name": "Output",
+        "you": "",
+        "ai": "Saves the final version",
+        "detail": "Only the approved video goes in that folder. Drafts are archived, not deleted."
+      },
+      "publish": {
+        "name": "Publishing",
+        "you": "Give permission",
+        "ai": "Prepares title, text and cover",
+        "detail": "Nothing is published without your yes. Once done, it is noted in the history."
+      }
+    }
+  },
+  "Contents": {
+    "title": "What's in the folder",
+    "lead": "Open any file to read it in full before you download it. They are plain text files in Spanish: change whatever you like.",
+    "filesTitle": "Files",
+    "foldersTitle": "Folders for your work",
+    "foldersLead": "They come empty. The rules tell your AI what goes in each one.",
+    "items": {
+      "_gitignore": "Keeps your keys from being uploaded by mistake if you store the project online.",
+      "AGENTS_md": "The rules your AI follows: the steps, where each file goes and what it must ask you.",
+      "CLAUDE_md": "Makes Claude Code read those same rules.",
+      "docs_01_PRD_md": "Your channel's plan: what it is about, its format and when a video is ready.",
+      "docs_02_TASKS_md": "What is pending and where the work stands.",
+      "docs_03_DECISIONS_md": "What you decided and why, such as the editing tool.",
+      "docs_04_CHANGELOG_md": "The history: published videos and changes.",
+      "_archivo": "Discarded work. Nothing is deleted unless you ask.",
+      "recursos": "Things you reuse across videos: characters, music, logo.",
+      "referencias": "Examples and inspiration. They never go into a video.",
+      "videos": "One numbered folder per video."
+    }
+  },
+  "Start": {
+    "title": "How to start",
+    "unzipTitle": "Download and unzip the kit",
+    "unzip": "Put the folder where you keep your projects and name it after your channel.",
+    "openTitle": "Open that folder with your AI",
+    "open": "It has to be an AI that works with folders on your computer, such as Claude Code, Codex or Antigravity. A chat in the browser is not enough.",
+    "promptTitle": "Send it this first message",
+    "prompt": "Read AGENTS.md and docs/02_TASKS.md. They are in Spanish, but talk to me in English. This video project is just starting: ask me what you need, a few questions at a time, and fill in the plan with my answers. Do not create any video or install anything until I approve the plan.",
+    "promptAfter": "It will ask what your channel is about, how long the videos are and what you want to edit them with. That becomes your plan."
+  },
+  "Tools": {
+    "title": "Optional tools",
+    "lead": "The kit works without any of them. If you want your AI to edit the video or generate the voice too, install the one you need. You need Node.js.",
+    "publisher": "Published by {name}",
+    "cost": "Cost",
+    "data": "What it sends",
+    "source": "Official source",
+    "checked": "Costs and data checked on December 24, 2026. They can change: confirm them before paying.",
+    "items": {
+      "hyperframes": {
+        "purpose": "Code-based editing, open source",
+        "cost": "Free on your computer. HeyGen voices, avatars and cloud export are billed separately.",
+        "data": "Usage statistics, which you can turn off. Your video stays on your machine unless you use the cloud."
+      },
+      "remotion": {
+        "purpose": "Code-based editing, built on React",
+        "cost": "Free for individuals and teams of up to 3 people. Larger companies need a paid license.",
+        "data": "Nothing automatic when you export on your computer. If you export from the browser, it reports the domain and the number of videos."
+      },
+      "elevenlabs": {
+        "purpose": "Voice and sound effects",
+        "cost": "You can start for free. After that you pay by usage or by plan.",
+        "data": "The texts and audio you use go to their servers. It needs your own account and key."
+      }
+    }
+  },
+  "Copy": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "error": "That didn't work. Select the text and copy it by hand.",
+    "copyPrompt": "Copy the message",
+    "copyCommand": "Copy the {name} command"
+  }
+}

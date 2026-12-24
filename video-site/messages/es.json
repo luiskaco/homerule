@@ -1,0 +1,141 @@
+{
+  "Layout": {
+    "metaTitle": "Homerule Video | Kit para editar videos con tu IA",
+    "metaDescription": "Una carpeta lista para trabajar tus videos con IA: reglas, documentos y 7 pasos, de la idea a la publicación. Gratis y sin cuenta.",
+    "skip": "Saltar al contenido",
+    "languageLabel": "Idioma",
+    "footerLine": "La IA hace el trabajo. Vos decidís qué sale.",
+    "homerule": "Homerule, el kit para programar",
+    "source": "Código en GitHub"
+  },
+  "Hero": {
+    "title": "Cada video, ordenado desde la idea.",
+    "lead": "Homerule Video es una carpeta lista para abrir con tu IA. Trae las reglas, los documentos y los 7 pasos para llevar un video de la idea a la publicación sin perder archivos ni versiones.",
+    "seeContents": "Ver qué trae",
+    "note": "Gratis y sin cuenta. {files} archivos y {folders} carpetas, en español."
+  },
+  "Download": {
+    "button": "Descargar el kit",
+    "working": "Preparando…",
+    "done": "Listo: buscá {file} en tus descargas.",
+    "next": "Ver cómo empezar",
+    "error": "No se pudo armar el archivo. Revisá tu conexión y probá de nuevo."
+  },
+  "Timeline": {
+    "title": "Quién hace qué en cada paso",
+    "you": "Vos",
+    "ai": "Tu IA"
+  },
+  "Steps": {
+    "title": "Los 7 pasos de un video",
+    "lead": "Un paso no empieza hasta que el anterior está hecho. Si cortás a la mitad, tu IA lee dónde quedó y sigue desde ahí.",
+    "savedIn": "Queda en",
+    "items": {
+      "idea": {
+        "name": "Idea",
+        "you": "Elegís el tema",
+        "ai": "Abre la tarea y la carpeta",
+        "detail": "Cada video tiene su propia carpeta numerada. Lo de un video nunca se mezcla con lo de otro."
+      },
+      "script": {
+        "name": "Guion",
+        "you": "Lo aprobás",
+        "ai": "Lo escribe",
+        "detail": "Solo si el video lleva voz o texto. Sin tu visto bueno no se genera nada más."
+      },
+      "material": {
+        "name": "Material",
+        "you": "",
+        "ai": "Junta o genera lo que falta",
+        "detail": "Imágenes, clips, voz y sonidos. Lo que ya usaste en otro video se reutiliza, no se vuelve a generar."
+      },
+      "editing": {
+        "name": "Montaje",
+        "you": "",
+        "ai": "Arma el video",
+        "detail": "Con la herramienta que elijas. Si preferís tu editor de siempre, esta parte la hacés vos."
+      },
+      "review": {
+        "name": "Revisión",
+        "you": "Lo mirás entero y aprobás",
+        "ai": "Corrige lo que falla",
+        "detail": "Se compara con el formato que definiste al principio: duración, estilo y estructura."
+      },
+      "output": {
+        "name": "Salida",
+        "you": "",
+        "ai": "Guarda la versión final",
+        "detail": "En esa carpeta entra solo el video aprobado. Los borradores se archivan, no se borran."
+      },
+      "publish": {
+        "name": "Publicación",
+        "you": "Das el permiso",
+        "ai": "Prepara título, texto y portada",
+        "detail": "Nada se publica sin tu sí. Al terminar, queda anotado en el historial."
+      }
+    }
+  },
+  "Contents": {
+    "title": "Qué trae la carpeta",
+    "lead": "Abrí cualquier archivo para leerlo completo antes de bajarlo. Son textos comunes: podés cambiar lo que quieras.",
+    "filesTitle": "Archivos",
+    "foldersTitle": "Carpetas para tu trabajo",
+    "foldersLead": "Vienen vacías. Las reglas le dicen a tu IA qué va en cada una.",
+    "items": {
+      "_gitignore": "Evita que tus claves se suban por error si guardás el proyecto en internet.",
+      "AGENTS_md": "Las reglas que sigue tu IA: los pasos, dónde va cada archivo y qué tiene que preguntarte.",
+      "CLAUDE_md": "Hace que Claude Code lea esas mismas reglas.",
+      "docs_01_PRD_md": "El plan de tu canal: de qué trata, formato y cuándo un video está listo.",
+      "docs_02_TASKS_md": "Qué hay pendiente y dónde quedó el trabajo.",
+      "docs_03_DECISIONS_md": "Lo que decidiste y por qué, como la herramienta de edición.",
+      "docs_04_CHANGELOG_md": "El historial: videos publicados y cambios.",
+      "_archivo": "Lo descartado. Nada se borra sin que lo pidas.",
+      "recursos": "Lo que se repite entre videos: personajes, música, logo.",
+      "referencias": "Ejemplos e inspiración. No entran en ningún video.",
+      "videos": "Una carpeta por video, numerada."
+    }
+  },
+  "Start": {
+    "title": "Cómo empezar",
+    "unzipTitle": "Descargá y descomprimí el kit",
+    "unzip": "Dejá la carpeta donde guardes tus proyectos y ponele el nombre de tu canal.",
+    "openTitle": "Abrí esa carpeta con tu IA",
+    "open": "Tiene que ser una IA que trabaje con carpetas de tu computadora, como Claude Code, Codex o Antigravity. Un chat en el navegador no alcanza.",
+    "promptTitle": "Mandale este primer mensaje",
+    "prompt": "Leé AGENTS.md y docs/02_TASKS.md. Este proyecto de video recién empieza: haceme las preguntas que necesites, de a pocas, y completá el plan con mis respuestas. No crees ningún video ni instales nada hasta que yo apruebe el plan.",
+    "promptAfter": "Te va a preguntar de qué trata tu canal, cuánto duran los videos y con qué querés editarlos. Con eso arma tu plan."
+  },
+  "Tools": {
+    "title": "Herramientas opcionales",
+    "lead": "El kit funciona sin ninguna. Si querés que tu IA también edite el video o genere la voz, instalá la que te sirva. Hace falta tener Node.js.",
+    "publisher": "La publica {name}",
+    "cost": "Costo",
+    "data": "Qué envía",
+    "source": "Fuente oficial",
+    "checked": "Costos y datos revisados el 24 de diciembre de 2026. Pueden cambiar: confirmalos antes de pagar.",
+    "items": {
+      "hyperframes": {
+        "purpose": "Edición con código, de código abierto",
+        "cost": "Gratis en tu computadora. Las voces, los avatares y la exportación en la nube de HeyGen se cobran aparte.",
+        "data": "Estadísticas de uso, que se pueden apagar. Tu video no sale de tu equipo, salvo que uses la nube."
+      },
+      "remotion": {
+        "purpose": "Edición con código, basada en React",
+        "cost": "Gratis para uso personal y equipos de hasta 3 personas. Las empresas más grandes necesitan una licencia paga.",
+        "data": "Si exportás en tu computadora, nada automático. Si exportás desde el navegador, informa el dominio y la cantidad de videos."
+      },
+      "elevenlabs": {
+        "purpose": "Voz y efectos de sonido",
+        "cost": "Se puede empezar gratis. Después se paga según el uso o el plan.",
+        "data": "Los textos y audios que uses van a sus servidores. Necesita una cuenta y una clave tuyas."
+      }
+    }
+  },
+  "Copy": {
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "error": "No se pudo. Seleccioná el texto y copialo a mano.",
+    "copyPrompt": "Copiar el mensaje",
+    "copyCommand": "Copiar el comando de {name}"
+  }
+}

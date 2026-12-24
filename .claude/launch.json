@@ -7,6 +7,13 @@
       "runtimeArgs": ["run", "dev", "--prefix", "site"],
       "port": 3100,
       "autoPort": true
+    },
+    {
+      "name": "video-site-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "video-site"],
+      "port": 3200,
+      "autoPort": true
     }
   ]
 }

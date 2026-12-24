@@ -60,3 +60,32 @@ mismo sistema de reglas, mantenido en un solo lugar.
 - El sitio no requiere backend ni variables de entorno: manifest en build time,
   ZIP armado en el navegador.
 - Todo archivo distribuido usa LF y frontmatter con `description` no vacío.
+
+## Sitio del kit de video (ADR-047)
+
+**Problema:** el kit de video (`video-kit/`) solo se copia con un comando desde
+este repo. Nadie más puede verlo ni usarlo.
+
+**Para quién:** personas que editan videos con ayuda de una IA y quieren un
+proyecto ordenado desde el primer video. No hace falta que sepan programar ni
+que tengan instalado el kit de Homerule.
+
+**Éxito:** alguien que no conoce el repo entiende qué es, lo descarga y le da el
+primer mensaje a su IA sin pedir ayuda.
+
+| ID | Prioridad | Requisito | Se verifica con |
+|---|---|---|---|
+| `RF-01` | M | CUANDO alguien entra al sitio, EL SISTEMA DEBE mostrar qué es el kit, para quién es y los 7 pasos de un video | Revisión en el navegador |
+| `RF-02` | M | CUANDO alguien pulsa descargar, EL SISTEMA DEBE entregar un ZIP con todos los archivos y carpetas de `video-kit/template/`, incluidas las vacías | Test que compara el ZIP con la plantilla |
+| `RF-03` | M | CUANDO alguien elige un archivo del kit, EL SISTEMA DEBE mostrar su contenido antes de descargarlo | Revisión en el navegador |
+| `RF-04` | M | CUANDO alguien termina la descarga, EL SISTEMA DEBE mostrar cómo empezar y un primer mensaje para copiar y darle a su IA | Revisión en el navegador |
+| `RF-05` | S | CUANDO alguien mira las herramientas opcionales, EL SISTEMA DEBE mostrar el comando de cada una, quién la publica, si puede tener costo y qué datos puede enviar | Revisión contra la fuente oficial |
+| `RF-06` | M | SI falla el armado del ZIP, EL SISTEMA DEBE avisarlo y permitir reintentar | Prueba con el fallo forzado |
+| `RF-07` | S | CUANDO alguien está en un sitio, EL SISTEMA DEBE ofrecer un enlace al otro | Revisión en el navegador |
+| `RNF-01` | M | EL SITIO DEBE leer el kit solo de `video-kit/template/`, sin copias en el repo | Test y build |
+| `RNF-02` | M | EL SITIO DEBE funcionar en celular y con teclado, y cumplir contraste AA | Revisión a 375 px y con teclado |
+| `RNF-03` | M | EL SITIO DEBE funcionar sin cuentas, base de datos, variables de entorno para configurar ni estadísticas de visitas | Revisión del código |
+| `RNF-04` | S | EL SITIO DEBE estar en español e inglés; los archivos del kit quedan en español y se avisa en la versión en inglés | Chequeo de textos en el build |
+
+**Fuera de alcance:** cuentas, editor de video, catálogo de skills, elegir qué
+archivos bajar y traducir el kit al inglés.

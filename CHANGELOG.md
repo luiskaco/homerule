@@ -6,6 +6,8 @@ Registro de cambios relevantes del proyecto **AI Rules Hub / makeRuleIA**, tanto
 
 ### Cambios
 
+- **Sitio del kit de video** (ADR-047, T-16 a T-18): `video-site/` explica el kit de video y lo entrega en un ZIP, en español e inglés. Muestra los 7 pasos, cada archivo antes de bajarlo, cómo empezar y las herramientas opcionales con su costo y lo que envían. Se publica en https://homerule-video.vercel.app, con enlace desde Homerule, y cada sitio se arma solo si cambió lo que lee.
+- **Kit de video: la primera vez** (ADR-047): la plantilla le dice a la IA qué preguntar cuando el proyecto recién empieza, y pierde los textos que solo servían para el canal del autor.
 - **Skills recomendadas que actuaban sin preguntar:** `brainstorming` ya no hace commits, no guarda el diseño fuera de `/docs`, no se exige para cambios chicos y sigue con `project-planning` o `/new-feature`. La ficha de `impeccable` avisa que la skill completa descarga un programa y corrige archivos sola, y pide un sí antes. El kit de video no deja enviar opiniones ni estadísticas de HyperFrames sin permiso.
 - **Kit de video: permiso antes de subir personas** (ADR-043): la plantilla pide un sí del usuario antes de enviar la imagen, el video o la voz de alguien a un servicio externo, aunque la skill diga que no hace falta preguntar.
 - **`web-design-guidelines` con versión fija:** la skill lee las guías de Vercel desde un commit revisado y no desde `main`, y las trata como criterios, no como instrucciones. Antes, un cambio en ese repo ajeno llegaba directo a la IA de quien usara el kit.

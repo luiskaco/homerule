@@ -40,6 +40,41 @@ fuente (markdown en raíz)
   → ZIP en el navegador → proyecto destino
 ```
 
+### Sitio del kit de video (ADR-047)
+
+Segundo sitio Next.js del repo, en `video-site/`, con su propio proyecto de
+Vercel. Dirección: https://homerule-video.vercel.app.
+
+```
+video-kit/template/
+  → video-site/scripts/generate-kit.mjs (prebuild/predev)
+  → video-site/src/generated/kit.json (generado, fuera de git)
+  → página estática: explicación, vista previa y descarga
+  → ZIP en el navegador (jszip)
+```
+
+| Parte | Responsabilidad | Requisitos |
+|---|---|---|
+| `scripts/generate-kit.mjs` | Lee la plantilla y anota también las carpetas vacías (las marca `.gitkeep`, que no se copia). Falla si falta un archivo base | `RF-02`, `RNF-01` |
+| Página única por idioma | Qué es, pasos, archivos, cómo empezar y herramientas | `RF-01`, `RF-04`, `RF-05`, `RF-07` |
+| Vista previa | Cada archivo se despliega en la misma página, sin JavaScript | `RF-03` |
+| `DownloadButton` y `CopyButton` | Únicas partes con JavaScript en el navegador: descarga con aviso y reintento, y copiar | `RF-02`, `RF-04`, `RF-06` |
+| `scripts/check-messages.mjs` | Falla si falta un texto en un idioma o la descripción de un archivo del kit | `RNF-04` |
+| `src/lib/kit.test.ts` | Compara el ZIP con la plantilla, y los pasos y comandos de la página con el `AGENTS.md` del kit | `RF-01`, `RF-02`, `RF-05`, `RNF-01` |
+
+- **Stack:** el mismo de `site/` (Next.js, React, next-intl, Tailwind, jszip) y
+  las mismas versiones. Tiene su propio `package.json`.
+- **Código compartido:** ninguno por ahora. Se copia lo poco que sirve de
+  `site/` (armado del ZIP); si crece, se extrae.
+- **Vercel:** el Root Directory es un ajuste de cada proyecto, no de
+  `vercel.json`. El sitio lee `../video-kit`, así que necesita habilitados los
+  archivos de afuera de esa carpeta (es el valor por defecto).
+- **Riesgo — cada push arma los dos sitios:** un paso de build ignorado por
+  sitio (`ignoreCommand` en su `vercel.json`). Si duda, arma: un build de más es
+  mejor que un sitio viejo.
+- **Riesgo — la plantilla pasa a ser pública:** se repasa entera antes de
+  publicar.
+
 ### Decisiones de diseño clave
 
 - Catálogos estancos por tool, fuente única en disco (ADR-006).

@@ -34,7 +34,8 @@ auto-revisión) viven en el núcleo de cada tool y no se duplican acá:
 | `scripts/` | Generadores y guards (ver Comandos) |
 | `site/` | Sitio Next.js 16 (App Router, React 19, next-intl, Tailwind 4) — deploy en Vercel |
 | `site/src/stack/` | Motor, catálogo, tipos y tests de Stack Chooser (`/stack`, ADR-042): puros, sin React. La interfaz está en `site/src/components/stack/`. Su documentación de origen está en `docs/stack-chooser/` |
-| `video-kit/` | Kit de video, de uso personal (ADR-043): `template/` es lo que `scripts/new-video-project.mjs` copia a un proyecto de video (`AGENTS.md`, docs cortos y carpetas base). No entra en el sitio, el kit global ni el plugin |
+| `video-kit/` | Kit de video (ADR-043): `template/` es lo que recibe un proyecto de video (`AGENTS.md`, docs cortos y carpetas base). Es público: sin datos personales ni cosas propias de un canal. No entra en `site/`, el kit global ni el plugin |
+| `video-site/` | Sitio del kit de video (ADR-047), aparte de `site/`: explica el kit y lo entrega en un ZIP. Lee `video-kit/template/` en cada build. Un archivo nuevo en la plantilla necesita su texto en `video-site/messages/` |
 
 ## Fuente vs. derivados
 
@@ -109,6 +110,7 @@ python scripts/make-desktop-zips.py       # ZIPs de skills para Claude Desktop (
 
 cd site && npm install && npm run dev     # sitio en local (regenera el manifest)
 cd site && npm run build                  # build de producción
+cd video-site && npm test                 # sitio de video: el ZIP es igual a la plantilla
 ```
 
 ## Convenciones
