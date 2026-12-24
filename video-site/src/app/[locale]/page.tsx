@@ -28,11 +28,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="page-gutter pt-8 sm:pt-12">
         <h1 className="max-w-[21ch] text-hero">{hero("title")}</h1>
         <p className="mt-6 max-w-[60ch] text-xl leading-normal">{hero("lead")}</p>
-        <div className="mt-8 flex flex-wrap items-start gap-x-7 gap-y-2">
-          <DownloadButton kit={kit} fileName={ZIP_NAME} />
-          <a href="#contenido-del-kit" className="text-link inline-flex min-h-13 items-center text-lg">
-            {hero("seeContents")}
-          </a>
+        <div className="mt-8">
+          <DownloadButton kit={kit} fileName={ZIP_NAME}>
+            <a href="#contenido-del-kit" className="text-link inline-flex min-h-13 items-center text-lg">
+              {hero("seeContents")}
+            </a>
+          </DownloadButton>
         </div>
         <p className="mt-3 max-w-[60ch] text-ink-soft">
           {hero("note", { files: kit.files.length, folders: kit.emptyDirs.length })}
