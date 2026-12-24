@@ -53,8 +53,9 @@
 | ADR-044 | `GEMINI.md` se genera desde `CORE.md`: fin de la paridad manual | Aceptada |
 | ADR-045 | Menos subagentes: se divide por contexto, no por tipo de problema | Aceptada |
 | ADR-046 | Tareas en espera: `BACKLOG.md` cuando `02_TASKS.md` llega al tope | Aceptada |
-| ADR-047 | El kit de video tiene su propio sitio público, en este mismo repo | Aceptada |
+| ADR-047 | El kit de video tiene su propio sitio público, en este mismo repo | En parte sustituida por ADR-049 |
 | ADR-048 | Licencia MIT para lo propio del repo | Aceptada |
+| ADR-049 | El sitio del kit de video va solo en español | Aceptada |
 
 ---
 
@@ -1291,7 +1292,7 @@ ADR-006 sigue vigente en lo demás: el híbrido tiene su propio `tool` y sus ite
 ## ADR-047 — El kit de video tiene su propio sitio público, en este mismo repo
 
 **Fecha:** 2026-12-24
-**Estado:** Aceptada
+**Estado:** Aceptada (2026-12-24). ADR-049 sustituye la versión en inglés; el resto sigue vigente.
 
 **Contexto:** ADR-043 dejó el kit de video para uso personal, sin página. En la práctica quedó huérfano: vive en el repo, pero no se ve desde ningún lado y solo se copia con un comando. Ahora se quiere compartir con el mismo fin que Homerule: que cualquiera lo descargue y lo use con su IA.
 
@@ -1334,3 +1335,22 @@ ADR-006 sigue vigente en lo demás: el híbrido tiene su propio `tool` y sus ite
 
 - Quien ya recibió una copia bajo MIT conserva ese permiso aunque la licencia cambie después.
 - Una skill de terceros nueva suma su línea en `THIRD_PARTY_NOTICES.md`.
+
+## ADR-049 — El sitio del kit de video va solo en español
+
+**Fecha:** 2026-12-24
+**Estado:** Aceptada
+
+**Contexto:** ADR-047 publicó el sitio en español e inglés, pero los archivos que se descargan están solo en español. Quien leía la página en inglés recibía un kit que no podía usar, y cada texto se escribía dos veces.
+
+**Decisión:** el sitio queda solo en español, sin selector y sin idioma en la dirección. `/es` y `/en` redirigen a la página principal. Homerule no cambia (ADR-040): su enlace en inglés avisa que el kit de video está en español.
+
+**Alternativas descartadas:**
+
+- **Dejar el inglés con el aviso:** no resuelve que el kit no le sirve a quien no lee español.
+- **Traducir el kit:** duplica la plantilla y su mantenimiento, sin un pedido concreto.
+
+**Consecuencias:**
+
+- Quien no lee español no puede usar el sitio.
+- Los textos siguen en `video-site/messages/`: si algún día se traduce el kit, se puede volver a sumar un idioma. Las redirecciones son temporales por ese motivo.

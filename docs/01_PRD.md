@@ -85,7 +85,7 @@ primer mensaje a su IA sin pedir ayuda.
 | `RNF-01` | M | EL SITIO DEBE leer el kit solo de `video-kit/template/`, sin copias en el repo | Test y build |
 | `RNF-02` | M | EL SITIO DEBE funcionar en celular y con teclado, y cumplir contraste AA | Revisión a 375 px y con teclado |
 | `RNF-03` | M | EL SITIO DEBE funcionar sin cuentas, base de datos, variables de entorno para configurar ni estadísticas de visitas | Revisión del código |
-| `RNF-04` | S | EL SITIO DEBE estar en español e inglés; los archivos del kit quedan en español y se avisa en la versión en inglés | Chequeo de textos en el build |
+| `RNF-04` | S | EL SITIO DEBE estar solo en español, como los archivos del kit, y las direcciones `/es` y `/en` deben llevar a la página principal (ADR-049) | Revisión en el navegador |
 
 **Fuera de alcance:** cuentas, editor de video, catálogo de skills, elegir qué
 archivos bajar y traducir el kit al inglés.

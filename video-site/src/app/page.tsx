@@ -1,17 +1,10 @@
-import { hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import CopyButton from "@/components/CopyButton";
 import DownloadButton from "@/components/DownloadButton";
-import { routing } from "@/i18n/routing";
 import { STEPS, TOOLS } from "@/lib/content";
 import { kit, messageKey, ZIP_NAME } from "@/lib/kit";
 
-export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
-  setRequestLocale(locale);
-
+export default async function HomePage() {
   const [hero, timeline, steps, contents, start, tools, copy] = await Promise.all([
     getTranslations("Hero"),
     getTranslations("Timeline"),

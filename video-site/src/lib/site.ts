@@ -1,4 +1,4 @@
-export const HOMERULE_URL = "https://make-rule-ia.vercel.app";
+export const HOMERULE_URL = "https://make-rule-ia.vercel.app/es";
 export const REPO_URL = "https://github.com/luiskaco/homerule";
 
 /**

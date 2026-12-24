@@ -56,10 +56,10 @@ video-kit/template/
 | Parte | Responsabilidad | Requisitos |
 |---|---|---|
 | `scripts/generate-kit.mjs` | Lee la plantilla y anota también las carpetas vacías (las marca `.gitkeep`, que no se copia). Falla si falta un archivo base | `RF-02`, `RNF-01` |
-| Página única por idioma | Qué es, pasos, archivos, cómo empezar y herramientas | `RF-01`, `RF-04`, `RF-05`, `RF-07` |
+| Página única, en español (ADR-049) | Qué es, pasos, archivos, cómo empezar y herramientas | `RF-01`, `RF-04`, `RF-05`, `RF-07` |
 | Vista previa | Cada archivo se despliega en la misma página, sin JavaScript | `RF-03` |
 | `DownloadButton` y `CopyButton` | Únicas partes con JavaScript en el navegador: descarga con aviso y reintento, y copiar | `RF-02`, `RF-04`, `RF-06` |
-| `scripts/check-messages.mjs` | Falla si falta un texto en un idioma o la descripción de un archivo del kit | `RNF-04` |
+| `scripts/check-messages.mjs` | Falla si falta la descripción de un archivo del kit | `RNF-01` |
 | `src/lib/kit.test.ts` | Compara el ZIP con la plantilla, y los pasos y comandos de la página con el `AGENTS.md` del kit | `RF-01`, `RF-02`, `RF-05`, `RNF-01` |
 
 - **Stack:** el mismo de `site/` (Next.js, React, next-intl, Tailwind, jszip) y

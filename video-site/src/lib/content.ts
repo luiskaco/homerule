@@ -12,7 +12,7 @@ export const STEPS = [
 /**
  * Herramientas opcionales. Los comandos son los del `AGENTS.md` del kit (hay un
  * test que lo comprueba). Costos y datos se contrastaron el 2026-12-24 con la
- * documentación oficial de cada una; el texto está en messages/*.json.
+ * documentación oficial de cada una; el texto está en messages/es.json.
  */
 export const TOOLS = [
   {
