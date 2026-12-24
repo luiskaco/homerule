@@ -6,6 +6,7 @@ Registro de cambios relevantes del proyecto **AI Rules Hub / makeRuleIA**, tanto
 
 ### Cambios
 
+- **`semver` 7.8.6 en los dos sitios:** corrige una vulnerabilidad moderada de una dependencia indirecta de Next.js.
 - **Licencia MIT** (ADR-048): el contenido propio del repo se puede usar, modificar y compartir. Las skills de otros proyectos mantienen su licencia y están listadas en `THIRD_PARTY_NOTICES.md`.
 - **Sitio del kit de video** (ADR-047, T-16 a T-18): `video-site/` explica el kit de video y lo entrega en un ZIP, en español e inglés. Muestra los 7 pasos, cada archivo antes de bajarlo, cómo empezar y las herramientas opcionales con su costo y lo que envían. Se publica en https://homerule-video.vercel.app, con enlace desde Homerule, y cada sitio se arma solo si cambió lo que lee.
 - **Kit de video: la primera vez** (ADR-047): la plantilla le dice a la IA qué preguntar cuando el proyecto recién empieza, y pierde los textos que solo servían para el canal del autor.
