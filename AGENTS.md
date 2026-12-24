@@ -78,7 +78,8 @@ Editar siempre la fuente, nunca un derivado.
   no editarlas — se actualizan reinstalando (ver `skills-lock.json` y README
   § Skills de diseño de terceros). Excepción: `brainstorming` y
   `web-design-guidelines` están adaptadas para que la IA no actúe sin permiso;
-  reinstalarlas del origen borra esa adaptación.
+  reinstalarlas del origen borra esa adaptación. Una skill de terceros nueva
+  suma su línea en `THIRD_PARTY_NOTICES.md` (ADR-048).
 
 ## CORE → GEMINI
 

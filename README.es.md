@@ -390,3 +390,9 @@ carga `GEMINI.md` + 1-2 reglas relevantes + el workflow invocado.
 - Todos los archivos usan LF (no CRLF) y `description` no vacío en su frontmatter; si se
   edita un archivo desde Windows, verificar que no se reintroduzcan CRLF antes de
   commitear.
+
+## Licencia
+
+[MIT](LICENSE): podés usar, modificar y compartir los kits, también para trabajo
+comercial, si conservás el aviso de licencia. Las skills que vienen de otros proyectos
+mantienen la suya: ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

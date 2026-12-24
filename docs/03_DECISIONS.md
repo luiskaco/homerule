@@ -54,6 +54,7 @@
 | ADR-045 | Menos subagentes: se divide por contexto, no por tipo de problema | Aceptada |
 | ADR-046 | Tareas en espera: `BACKLOG.md` cuando `02_TASKS.md` llega al tope | Aceptada |
 | ADR-047 | El kit de video tiene su propio sitio público, en este mismo repo | Aceptada |
+| ADR-048 | Licencia MIT para lo propio del repo | Aceptada |
 
 ---
 
@@ -1314,3 +1315,22 @@ ADR-006 sigue vigente en lo demás: el híbrido tiene su propio `tool` y sus ite
 - Un segundo sitio para mantener y actualizar.
 - La plantilla pasa a leerla gente que no conoce al autor: se repasa antes de publicar y no puede llevar datos personales.
 - Cada push puede armar los dos sitios; se configura para que arme solo el que cambió.
+
+## ADR-048 — Licencia MIT para lo propio del repo
+
+**Fecha:** 2026-12-24
+**Estado:** Aceptada
+
+**Contexto:** El repo es público y los sitios ofrecen los kits gratis, pero sin licencia nadie tiene permiso explícito para reutilizarlos. El plugin ya se declaraba MIT.
+
+**Decisión:** `LICENSE` con la licencia MIT para el contenido propio. Las skills de otros proyectos mantienen la suya y se listan, con su origen, en `THIRD_PARTY_NOTICES.md`.
+
+**Alternativas descartadas:**
+
+- **Sin licencia:** la web dice "gratis", pero legalmente nadie puede copiar ni modificar.
+- **Una licencia que obligue a compartir los cambios (GPL):** complica usar el kit dentro de proyectos privados, que es su uso normal.
+
+**Consecuencias:**
+
+- Quien ya recibió una copia bajo MIT conserva ese permiso aunque la licencia cambie después.
+- Una skill de terceros nueva suma su línea en `THIRD_PARTY_NOTICES.md`.
