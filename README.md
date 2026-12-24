@@ -390,3 +390,9 @@ task loads `GEMINI.md` + 1-2 relevant rules + the invoked workflow.
   conditional, only if a specific project deploys there.
 - Every file uses LF (not CRLF) and a non-empty `description` in its frontmatter; if
   you edit a file from Windows, make sure CRLF doesn't creep back in before committing.
+
+## License
+
+[MIT](LICENSE): you can use, modify and share the kits, also for commercial work, as
+long as you keep the license notice. Skills that come from other projects keep their
+own license: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

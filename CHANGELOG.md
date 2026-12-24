@@ -6,6 +6,7 @@ Registro de cambios relevantes del proyecto **AI Rules Hub / makeRuleIA**, tanto
 
 ### Cambios
 
+- **Licencia MIT** (ADR-048): el contenido propio del repo se puede usar, modificar y compartir. Las skills de otros proyectos mantienen su licencia y están listadas en `THIRD_PARTY_NOTICES.md`.
 - **Sitio del kit de video** (ADR-047, T-16 a T-18): `video-site/` explica el kit de video y lo entrega en un ZIP, en español e inglés. Muestra los 7 pasos, cada archivo antes de bajarlo, cómo empezar y las herramientas opcionales con su costo y lo que envían. Se publica en https://homerule-video.vercel.app, con enlace desde Homerule, y cada sitio se arma solo si cambió lo que lee.
 - **Kit de video: la primera vez** (ADR-047): la plantilla le dice a la IA qué preguntar cuando el proyecto recién empieza, y pierde los textos que solo servían para el canal del autor.
 - **Skills recomendadas que actuaban sin preguntar:** `brainstorming` ya no hace commits, no guarda el diseño fuera de `/docs`, no se exige para cambios chicos y sigue con `project-planning` o `/new-feature`. La ficha de `impeccable` avisa que la skill completa descarga un programa y corrige archivos sola, y pide un sí antes. El kit de video no deja enviar opiniones ni estadísticas de HyperFrames sin permiso.
