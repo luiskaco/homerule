@@ -19,7 +19,8 @@ al cerrar cada sesión; no acumula historial._
 
 ## Abiertas
 
-_Cada tarea en 2–3 líneas: qué es y cuándo está hecha._
+_Cada tarea en 2–3 líneas: qué es y cuándo está hecha. Si es grande o la programa
+otro agente, su detalle va en `plans/T-xx.md`, enlazado acá, y se borra al cerrarla._
 
 - [ ] **T-01 — Título** · `RF-01`
   Hecho cuando: _criterio verificable, por ejemplo los tests de `TESTING.md` en verde._

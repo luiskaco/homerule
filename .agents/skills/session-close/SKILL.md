@@ -27,6 +27,7 @@ Si un doc tiene cambios pendientes marcados como `⚠️ pendiente`, resolverlos
 Cada dato va en un solo lugar. `02_TASKS.md` es obligatorio.
 
 - [ ] 02_TASKS.md      — **reescribir "Dónde quedó"** (estado, próximo paso, bloqueos) y **borrar las tareas cerradas**
+- [ ] plans/T-xx.md    — si existe la carpeta: **borrar el plan de cada tarea cerrada**, pasando antes a su documento lo que siga valiendo, o "no aplica"
 - [ ] 04_CHANGELOG.md  — una línea arriba por cada tarea cerrada, o "no aplica"
 - [ ] 03_DECISIONS.md  — ADR nuevo y su línea en el índice, o "no aplica"
 - [ ] 01_PRD.md        — [motivo o "no aplica"]
