@@ -6,6 +6,7 @@ Registro de cambios relevantes del proyecto **AI Rules Hub / makeRuleIA**, tanto
 
 ### Cambios
 
+- **Reglas locales de Herdr** (`docs/herdr-local-rules.md`): documento opcional, fuera del kit, para que la IA de otra computadora instale las instrucciones de Herdr y los avisos de una línea entre agentes.
 - **Sitio del kit de video solo en español** (ADR-049): se quita la versión en inglés, porque el kit que se descarga está en español. La dirección queda sin idioma y las anteriores (`/es`, `/en`) llevan a la página principal.
 - **`semver` 7.8.6 en los dos sitios:** corrige una vulnerabilidad moderada de una dependencia indirecta de Next.js.
 - **Licencia MIT** (ADR-048): el contenido propio del repo se puede usar, modificar y compartir. Las skills de otros proyectos mantienen su licencia y están listadas en `THIRD_PARTY_NOTICES.md`.

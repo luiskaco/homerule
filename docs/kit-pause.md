@@ -82,6 +82,9 @@ Lo demás pendiente está en `02_TASKS.md`.
 Lo que cambió en los archivos globales desde la última vez que se actualizaron allá.
 Al llegar, hacer los pasos 1 y 2 de la sección siguiente y borrar la línea de acá.
 
+- **2026-12-31 — Reglas locales de Herdr** (opcional, fuera del kit): pedirle a la IA
+  que siga `docs/herdr-local-rules.md`.
+
 - **2026-11-13 — Freno de secretos y menos sugerencias repetidas** (ADR-041): además de los pasos 1 y 2, el paso 6.
 
 - **2026-11-10 — Documentos simplificados** (ADR-035): los globales cambian en
