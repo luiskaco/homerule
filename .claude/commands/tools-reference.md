@@ -65,7 +65,7 @@ Cada proyecto trae solo las de su preset; el resto se agrega a medida.
 | `prisma-database-setup` | Al iniciar un proyecto con Prisma o al cambiar su schema |
 | `wordpress-block-theming` | En temas de WordPress basados en bloques |
 | `brainstorming` | Para validar una idea antes de planificarla (el comando `/grill` hace lo mismo y viene siempre) |
-| `project-planning` | Proyecto nuevo o iniciativa grande: lleva una idea validada a los documentos de `/docs` |
+| `project-planning` | Proyecto nuevo o iniciativa grande: lleva una idea validada a los documentos de `/docs`. Para una sola tarea grande, un plan de una página en `docs/plans/` |
 
 ---
 

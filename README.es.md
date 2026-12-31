@@ -347,7 +347,7 @@ tabla se regenera con `python scripts/update-token-table.py`; no editarla a mano
 <!-- token-table:start -->
 | Archivo | ~Tokens | Cuándo carga |
 |---|---|---|
-| `GEMINI.md` | ~2,628 | Siempre |
+| `GEMINI.md` | ~2,666 | Siempre |
 | `security.md` | ~2,315 | Model Decision |
 | `architecture.md` | ~1,572 | Model Decision |
 | `ui-ux.md` | ~2,000 | Model Decision |
@@ -359,14 +359,14 @@ tabla se regenera con `python scripts/update-token-table.py`; no editarla a mano
 | `stack-conventions.md` | ~874 | Glob |
 | `/tools-reference` | ~1,255 | Skill — slash o por descripción |
 | `/grill` | ~604 | Skill — slash o por descripción |
-| `/new-feature` | ~484 | Skill — slash o por descripción |
+| `/new-feature` | ~512 | Skill — slash o por descripción |
 | `/bug-fix` | ~395 | Skill — slash o por descripción |
-| `/session-close` | ~495 | Skill — slash o por descripción |
+| `/session-close` | ~534 | Skill — slash o por descripción |
 | `/security-audit` | ~370 | Skill — slash o por descripción |
 | `/deploy-checklist` | ~1,063 | Skill — slash o por descripción |
-| **Base siempre activa** | **~2,628** | `GEMINI.md` |
-| **Caso típico** (1-2 reglas + 1 workflow) | **~4,570–8,198** | sesión normal de código |
-| **Máximo con todo activo** | **~15,783** | improbable — varias reglas casi nunca se activan juntas |
+| **Base siempre activa** | **~2,666** | `GEMINI.md` |
+| **Caso típico** (1-2 reglas + 1 workflow) | **~4,608–8,236** | sesión normal de código |
+| **Máximo con todo activo** | **~15,821** | improbable — varias reglas casi nunca se activan juntas |
 <!-- token-table:end -->
 
 El "máximo con todo activo" es un techo teórico (por ejemplo, tocar auth + UI + infra +

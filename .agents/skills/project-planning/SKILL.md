@@ -5,7 +5,9 @@ description: >
   más de 3 archivos, tiene más de una arquitectura válida, o incluye una
   decisión irreversible). Convierte una idea ya validada en los documentos
   de planificación de `/docs` que define este kit (`01_PRD.md` …
-  `03_DECISIONS.md` + `TESTING.md`), en orden, antes de escribir código.
+  `03_DECISIONS.md` + `TESTING.md`), en orden, antes de escribir código. Para
+  una sola tarea grande de un proyecto que ya existe, escribe un plan de una
+  página en `docs/plans/`.
 ---
 
 # Project Planning
@@ -14,6 +16,13 @@ Lleva una idea aprobada hasta un plan de implementación completo, escribiendo
 en los documentos de `/docs` del proyecto (`01_PRD`, `02_TASKS`,
 `03_DECISIONS`, `04_CHANGELOG` y los opcionales que hagan falta) — no crea
 archivos, carpetas ni convenciones propias.
+
+Hay dos caminos:
+
+- **Proyecto nuevo o iniciativa de varias tareas:** el "Proceso" completo, un
+  documento a la vez.
+- **Una sola tarea grande en un proyecto que ya tiene sus documentos:** ir directo
+  a "Plan de una tarea".
 
 ## Cuándo usar
 
@@ -67,6 +76,51 @@ Presentar cada documento y esperar aprobación del usuario antes de pasar al
 siguiente. No escribir código hasta que `02_TASKS.md` tenga al menos la
 primera tarea aprobada.
 
+## Plan de una tarea
+
+Un archivo por tarea, `docs/plans/T-xx.md`, con el mismo ID que en
+`02_TASKS.md`. Sirve para que el usuario apruebe antes de programar y para que
+otro agente la haga sin haber visto la conversación.
+
+**Cuándo:** la tarea cumple alguna condición de "Cuándo usar" o la va a
+programar otro agente. Una tarea chica no lleva plan: alcanza con sus 2–3 líneas
+en `02_TASKS.md`.
+
+```markdown
+# T-xx · Título (RF-xx)
+
+Estado: espera aprobación | aprobado el YYYY-MM-DD
+
+## Qué cambia
+Lo que va a notar quien usa el sistema, en 2–4 líneas.
+
+## Reglas
+Comportamiento, permisos y casos límite, numerados.
+
+## Fuera de alcance
+
+## Técnica
+Archivos y puntos exactos, datos, API y migración con su vuelta atrás. Separar
+lo verificado en el código de lo supuesto.
+
+## Entregas
+Partes que se pueden subir por separado, en orden.
+
+**Hecho cuando:** criterio verificable.
+```
+
+- **Una página, hasta unas 60 líneas.** Si no entra, partir la tarea en dos.
+- **Solo el plan:** el avance va en los commits, y las auditorías o informes no se
+  pegan acá.
+- **Cada dato en un solo lugar:** `02_TASKS.md` queda en 2–3 líneas con el enlace al
+  plan. Si la tarea cambia un requisito o la arquitectura, se actualiza ese
+  documento y el plan lo cita.
+- **No programar** hasta que el usuario lo apruebe; ahí se anota la fecha en
+  "Estado". Si algo cambia en el camino, se corrige el plan y se avisa.
+- **Al cerrar la tarea se borra**, en el mismo commit que la saca de `02_TASKS.md`.
+  Antes, lo que siga valiendo pasa a `03_DECISIONS.md` u otro documento. La historia
+  queda en git.
+
 ## Auto-revisión antes de dar por cerrada cada fase
 
 - **Placeholders:** ¿queda algún "TBD", sección vacía o requisito vago?
@@ -80,7 +134,8 @@ Corregir inline y seguir — no hace falta una segunda pasada de revisión.
 ## Qué NO hacer
 
 - No inventar archivos ni carpetas nuevas (nada de `spec.md`, `plan.md` o
-  `tasks.md` sueltos) — este kit ya tiene su propia convención de `/docs`.
+  `tasks.md` sueltos) — este kit ya tiene su propia convención de `/docs`. La
+  única carpeta de planes es `docs/plans/`, con las reglas de arriba.
 - No escribir `RUNBOOK.md` durante la planificación: se completa a más
   tardar en el primer deploy, cuando hay algo real que operar.
 - No saltar directo a `02_TASKS.md` sin pasar por los documentos anteriores en proyectos o

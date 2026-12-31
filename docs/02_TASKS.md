@@ -7,8 +7,8 @@
 
 ## Dónde quedó
 
-- **Última actualización:** 2026-12-24
-- **Dónde quedó:** kit global, sitio simple (Homerule) y freno de secretos al commitear (ADR-041) en `main` y en Vercel; sitio del kit de video, solo en español, en https://homerule-video.vercel.app (ADR-047, ADR-049); repo con licencia MIT (ADR-048); sin PR abiertos. 26 proyectos migrados. Falta fusionar makeControlHubk40 (fusionar despliega a producción).
+- **Última actualización:** 2026-12-31
+- **Dónde quedó:** kit global, sitio simple (Homerule) y freno de secretos al commitear (ADR-041) en `main` y en Vercel; sitio del kit de video, solo en español, en https://homerule-video.vercel.app (ADR-047, ADR-049); repo con licencia MIT (ADR-048); plan por tarea en `docs/plans/` (ADR-050). 26 proyectos migrados. Falta fusionar makeControlHubk40 (fusionar despliega a producción).
 - **Próximo paso:** llevar los globales y el freno de secretos a la otra PC (T-04, paso 6 de `docs/kit-pause.md`) y hacer la revisión de la pausa, que venció el 2026-11-19 (T-03).
 - **Bloqueos:** ninguno.
 

@@ -464,7 +464,7 @@
     "skill:project-planning": {
       "author": "—",
       "summary": "Usar antes de codificar un proyecto nuevo o una iniciativa grande (afecta más de 3 archivos, tiene más de una arquitectura válida, o incluye una decisión irreversible).",
-      "whatItDoes": "Convierte una idea ya validada en los documentos de planificación de `/docs` que define este kit (`01_PRD.md` … `03_DECISIONS.md` + `TESTING.md`), en orden, antes de escribir código.",
+      "whatItDoes": "Convierte una idea ya validada en los documentos de planificación de `/docs` que define este kit (`01_PRD.md` … `03_DECISIONS.md` + `TESTING.md`), en orden, antes de escribir código. Para una sola tarea grande, escribe un plan de una página en `docs/plans/`.",
       "whenToUse": [],
       "usage": [],
       "install": []

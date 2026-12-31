@@ -139,6 +139,7 @@ cd video-site && npm test                 # sitio de video: el ZIP es igual a la
 - `DATA_MODEL.md` — entidades y campos técnicos.
 - `03_DECISIONS.md` — decisiones con alternativas evaluadas y trade-offs (ADR), con su línea en el índice.
 - `BACKLOG.md` — tareas en espera cuando `02_TASKS.md` llega al tope (ADR-046). No se lee al empezar la sesión.
+- `plans/T-xx.md` — plan de una página de una tarea grande (ADR-050). Se borra al cerrarla.
 - `CONTEXT.md` — glosario del dominio, sin numerar (ADR-012). Lenguaje del
   negocio, no esquema ni decisiones. Lo mantiene la skill `domain-modeling`.
 

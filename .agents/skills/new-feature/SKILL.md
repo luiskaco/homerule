@@ -68,5 +68,7 @@ git checkout -b fix/nombre-descriptivo
 ### 5. Plan de ejecución
 
 Describir en 3-5 pasos concretos qué se va a implementar y esperar la aprobación
-antes de escribir código. Si la tarea es grande, usar la skill `project-planning`.
+antes de escribir código. Si la tarea es grande o la va a programar otro agente,
+usar la skill `project-planning`: deja un plan de una página en
+`docs/plans/T-xx.md`, enlazado desde `02_TASKS.md`.
 

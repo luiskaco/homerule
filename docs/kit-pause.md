@@ -82,6 +82,7 @@ Lo demás pendiente está en `02_TASKS.md`.
 Lo que cambió en los archivos globales desde la última vez que se actualizaron allá.
 Al llegar, hacer los pasos 1 y 2 de la sección siguiente y borrar la línea de acá.
 
+- **2026-12-31 — Plan por tarea** (ADR-050): los pasos 1 y 2.
 - **2026-12-31 — Reglas locales de Herdr** (opcional, fuera del kit): pedirle a la IA
   que siga `docs/herdr-local-rules.md`.
 

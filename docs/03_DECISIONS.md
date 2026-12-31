@@ -56,6 +56,7 @@
 | ADR-047 | El kit de video tiene su propio sitio público, en este mismo repo | En parte sustituida por ADR-049 |
 | ADR-048 | Licencia MIT para lo propio del repo | Aceptada |
 | ADR-049 | El sitio del kit de video va solo en español | Aceptada |
+| ADR-050 | Plan por tarea en `docs/plans/T-xx.md`, solo para tareas grandes | Aceptada |
 
 ---
 
@@ -1354,3 +1355,28 @@ ADR-006 sigue vigente en lo demás: el híbrido tiene su propio `tool` y sus ite
 
 - Quien no lee español no puede usar el sitio.
 - Los textos siguen en `video-site/messages/`: si algún día se traduce el kit, se puede volver a sumar un idioma. Las redirecciones son temporales por ese motivo.
+
+## ADR-050 — Plan por tarea en `docs/plans/T-xx.md`, solo para tareas grandes
+
+**Fecha:** 2026-12-31
+**Estado:** Aceptada
+
+**Contexto:** en un proyecto donde un agente planifica y otros programan, el planificador creó por su cuenta `docs/plans/`, con un archivo por tarea, aunque el kit le pedía no inventar carpetas. Resolvía algo real: `02_TASKS.md` pide 2–3 líneas por tarea y el kit no tenía dónde dejar el detalle que necesita otro agente. Sin reglas aparecieron dos problemas: quedaron planes de tareas que ya no figuran abiertas y uno pasó de 140 líneas al mezclar auditoría, plan e informes.
+
+**Decisión:**
+
+- `docs/plans/T-xx.md` es opcional: solo para una tarea grande o que programa otro agente.
+- Una página, hasta unas 60 líneas. `02_TASKS.md` conserva 2–3 líneas y el enlace.
+- Se borra al cerrar la tarea; lo que siga valiendo pasa antes a su documento.
+- La plantilla vive en la skill `project-planning`, que es quien la usa. Las de `docs-templates/` se copian sueltas a `docs/` de cada proyecto nuevo, y ahí un plan vacío sobra.
+
+**Alternativas descartadas:**
+
+- **Prohibir la carpeta:** el detalle vuelve a `02_TASKS.md`, que se lee en cada sesión.
+- **Guardar los planes cerrados:** se desactualizan y otra IA puede tomarlos como vigentes. Git conserva la historia.
+- **Spec Kit o Kiro:** varios archivos por tarea y otra convención, ya descartados antes.
+
+**Consecuencias:**
+
+- Hay que reinstalar los globales para que la regla llegue a cada herramienta.
+- Los proyectos que ya tienen planes los ordenan cuando cierren cada tarea.

@@ -6,6 +6,7 @@ Registro de cambios relevantes del proyecto **AI Rules Hub / makeRuleIA**, tanto
 
 ### Cambios
 
+- **Plan por tarea** (ADR-050): una tarea grande, o que programa otro agente, puede tener su plan de una página en `docs/plans/T-xx.md`. Se aprueba antes de programar, `02_TASKS.md` lo enlaza y se borra al cerrar la tarea. La plantilla está en la skill `project-planning`.
 - **Reglas locales de Herdr** (`docs/herdr-local-rules.md`): documento opcional, fuera del kit, para que la IA de otra computadora instale las instrucciones de Herdr y los avisos de una línea entre agentes.
 - **Sitio del kit de video solo en español** (ADR-049): se quita la versión en inglés, porque el kit que se descarga está en español. La dirección queda sin idioma y las anteriores (`/es`, `/en`) llevan a la página principal.
 - **`semver` 7.8.6 en los dos sitios:** corrige una vulnerabilidad moderada de una dependencia indirecta de Next.js.

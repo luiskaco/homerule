@@ -103,6 +103,7 @@ Esta regla manda sobre cualquier estilo que pida ejecutar sin frenar, pero solo 
 | `RUNBOOK.md` | Opcional — deploy, vuelta atrás, monitoreo e incidentes; a más tardar en el primer deploy |
 | `CONTEXT.md` | Opcional — glosario del dominio, desde 3 términos |
 | `BACKLOG.md` | Opcional — tareas en espera cuando `02_TASKS.md` llega al tope, una línea cada una. No se lee al empezar la sesión ni al cerrar una tarea: solo con menos de 3 abiertas o si el usuario pide qué sigue |
+| `plans/T-xx.md` | Opcional — plan de una página para una tarea grande o que programa otro agente. `02_TASKS.md` lo enlaza; se borra al cerrar la tarea |
 
 Los 4 numerados van siempre; los opcionales se crean cuando el proyecto los pide. Cada dato va en un solo lugar: al cerrar una tarea, se borra de `02_TASKS.md` y deja una línea en `04_CHANGELOG.md`; el detalle técnico va en el commit.
 

@@ -347,7 +347,7 @@ hand.
 <!-- token-table:start -->
 | File | ~Tokens | When it loads |
 |---|---|---|
-| `GEMINI.md` | ~2,628 | Always |
+| `GEMINI.md` | ~2,666 | Always |
 | `security.md` | ~2,315 | Model Decision |
 | `architecture.md` | ~1,572 | Model Decision |
 | `ui-ux.md` | ~2,000 | Model Decision |
@@ -359,14 +359,14 @@ hand.
 | `stack-conventions.md` | ~874 | Glob |
 | `/tools-reference` | ~1,255 | Skill — slash or by description |
 | `/grill` | ~604 | Skill — slash or by description |
-| `/new-feature` | ~484 | Skill — slash or by description |
+| `/new-feature` | ~512 | Skill — slash or by description |
 | `/bug-fix` | ~395 | Skill — slash or by description |
-| `/session-close` | ~495 | Skill — slash or by description |
+| `/session-close` | ~534 | Skill — slash or by description |
 | `/security-audit` | ~370 | Skill — slash or by description |
 | `/deploy-checklist` | ~1,063 | Skill — slash or by description |
-| **Always-on baseline** | **~2,628** | `GEMINI.md` |
-| **Typical case** (1-2 rules + 1 workflow) | **~4,570–8,198** | regular coding session |
-| **Maximum, everything active** | **~15,783** | unlikely — several rules almost never activate together |
+| **Always-on baseline** | **~2,666** | `GEMINI.md` |
+| **Typical case** (1-2 rules + 1 workflow) | **~4,608–8,236** | regular coding session |
+| **Maximum, everything active** | **~15,821** | unlikely — several rules almost never activate together |
 <!-- token-table:end -->
 
 The "maximum, everything active" is a theoretical ceiling (e.g. touching auth + UI +

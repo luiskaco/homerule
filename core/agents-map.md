@@ -33,3 +33,5 @@ uno; lo de acá vale para todos.
 2. Al cerrar una tarea, sacarla de `docs/02_TASKS.md` y dejar una línea en
    `docs/04_CHANGELOG.md`. `docs/BACKLOG.md`, si existe, no se lee al empezar:
    solo con menos de 3 abiertas o si el usuario pide qué sigue.
+3. Una tarea grande puede tener su plan en `docs/plans/T-xx.md`: leerlo antes de
+   programarla y borrarlo al cerrarla.
